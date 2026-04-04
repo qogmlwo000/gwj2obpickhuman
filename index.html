@@ -6,23 +6,16 @@
   <title>GWJ2 OB 집품층 근무 배치</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --bg-2: #e9f0f8;
-      --panel: rgba(255, 255, 255, 0.82);
-      --panel-strong: rgba(255, 255, 255, 0.96);
-      --line: rgba(147, 171, 196, 0.24);
-      --line-strong: rgba(88, 116, 146, 0.18);
-      --text: #172536;
-      --muted: #607287;
-      --accent: #0f6cab;
-      --accent-deep: #0d4d86;
-      --accent-soft: #e5f4ff;
-      --pill: #f7fbff;
-      --shadow: 0 24px 60px rgba(22, 37, 54, 0.12);
-      --radius-xl: 28px;
-      --radius-lg: 22px;
-      --radius-md: 18px;
-      --radius-sm: 14px;
+      --bg-top: #f6f9fc;
+      --bg-bottom: #e7eef5;
+      --line: rgba(103, 123, 146, 0.16);
+      --line-strong: rgba(64, 90, 119, 0.2);
+      --text: #18293d;
+      --muted: #667991;
+      --accent: #1f6fb2;
+      --accent-deep: #173f73;
+      --shadow-lg: 0 28px 64px rgba(24, 41, 61, 0.12);
+      --shadow-md: 0 16px 36px rgba(24, 41, 61, 0.08);
     }
 
     * {
@@ -31,18 +24,17 @@
 
     html,
     body {
-      height: 100%;
+      min-height: 100%;
     }
 
     body {
       margin: 0;
-      min-width: 1360px;
-      font-family: "Noto Sans KR", "Noto Sans", sans-serif;
       color: var(--text);
+      font-family: "SUIT", "Pretendard", "Noto Sans KR", sans-serif;
       background:
-        radial-gradient(circle at 10% 10%, rgba(15, 108, 171, 0.12), transparent 22%),
-        radial-gradient(circle at 88% 12%, rgba(13, 77, 134, 0.10), transparent 20%),
-        linear-gradient(160deg, var(--bg) 0%, #f8fbff 42%, var(--bg-2) 100%);
+        radial-gradient(circle at 8% 10%, rgba(31, 111, 178, 0.15), transparent 24%),
+        radial-gradient(circle at 92% 16%, rgba(226, 168, 118, 0.16), transparent 20%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       overflow: hidden;
     }
 
@@ -53,8 +45,9 @@
     .ambient {
       position: fixed;
       inset: 0;
-      pointer-events: none;
       overflow: hidden;
+      pointer-events: none;
+      transition: opacity 240ms ease, filter 240ms ease;
     }
 
     .ambient::before,
@@ -67,98 +60,177 @@
     }
 
     .ambient::before {
-      width: 280px;
-      height: 280px;
-      top: -40px;
-      right: 14%;
-      background: radial-gradient(circle, rgba(15, 108, 171, 0.18), transparent 68%);
+      top: -90px;
+      left: -30px;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(31, 111, 178, 0.18), transparent 72%);
     }
 
     .ambient::after {
-      width: 360px;
-      height: 360px;
-      bottom: -120px;
-      left: -80px;
-      background: radial-gradient(circle, rgba(40, 142, 194, 0.12), transparent 70%);
+      right: -100px;
+      bottom: -130px;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(225, 164, 111, 0.16), transparent 70%);
     }
 
     .app {
       position: relative;
       z-index: 1;
-      height: 100%;
-      padding: 20px;
+      isolation: isolate;
+      min-height: 100vh;
+      max-width: 1800px;
+      margin: 0 auto;
+      padding: 24px;
       display: grid;
       grid-template-rows: auto 1fr;
-      gap: 16px;
+      gap: 18px;
     }
 
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 20px 26px;
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      border-radius: 30px;
+    .hero {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 28px;
+      padding: 34px 34px 28px;
+      border-radius: 38px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
       background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.76)),
-        radial-gradient(circle at left top, rgba(15, 108, 171, 0.10), transparent 38%);
+        linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(241, 247, 253, 0.78)),
+        radial-gradient(circle at top left, rgba(31, 111, 178, 0.08), transparent 36%);
       box-shadow:
-        var(--shadow),
-        inset 0 1px 0 rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(16px);
+        var(--shadow-lg),
+        inset 0 1px 0 rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      transition: opacity 240ms ease, filter 240ms ease;
     }
 
-    .title-stack {
+    .hero-copy {
       min-width: 0;
     }
 
-    .title-stack h1 {
-      margin: 0;
-      font-size: clamp(32px, 2.45vw, 46px);
-      line-height: 1.02;
-      letter-spacing: -0.05em;
+    .hero-copy.twelve {
+      display: grid;
+      justify-items: start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      margin: 0 0 18px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(26, 82, 135, 0.1);
+      color: var(--accent-deep);
+      font-size: 12px;
       font-weight: 800;
-      background: linear-gradient(135deg, #16355a 0%, #0f6cab 52%, #4f86b2 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 10px 18px rgba(15, 108, 171, 0.12));
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 20px rgba(24, 41, 61, 0.06);
+    }
+
+    .hero h1 {
+      position: relative;
+      display: inline-block;
+      margin: 0;
+      width: fit-content;
+      max-width: 100%;
+      padding: 14px 0 18px;
+      font-size: clamp(34px, 3.1vw, 50px);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      color: #183a5d;
+      text-shadow: 0 8px 18px rgba(24, 58, 93, 0.08);
+      white-space: nowrap;
+    }
+
+    .hero h1::before,
+    .hero h1::after {
+      content: "";
+      display: block;
+      position: absolute;
+      height: 3px;
+      width: 84px;
+      background: #c50000;
+      border-radius: 999px;
+    }
+
+    .hero h1::before {
+      top: 0;
+      left: 0;
+    }
+
+    .hero h1::after {
+      right: 0;
+      bottom: 0;
+    }
+
+    .hero-description {
+      max-width: 760px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+      letter-spacing: -0.02em;
     }
 
     .topbar-actions {
       display: flex;
+      justify-content: flex-end;
       align-items: center;
       gap: 10px;
-      flex-shrink: 0;
+      flex-wrap: wrap;
+      align-self: end;
     }
 
-    .toolbar-button {
+    .toolbar-button,
+    .menu-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 96px;
-      padding: 14px 16px;
-      border: 1px solid rgba(15, 108, 171, 0.12);
+      gap: 10px;
+      min-width: 118px;
+      padding: 15px 18px;
       border-radius: 18px;
-      background: rgba(255, 255, 255, 0.78);
-      color: var(--text);
       font: inherit;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.02em;
       cursor: pointer;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.84),
-        0 12px 24px rgba(23, 37, 54, 0.08);
       transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease, opacity 160ms ease;
     }
 
-    .toolbar-button:hover {
-      transform: translateY(-1px);
+    .toolbar-button {
+      border: 1px solid rgba(32, 70, 110, 0.1);
+      background: rgba(255, 255, 255, 0.84);
+      color: var(--text);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 16px 28px rgba(23, 37, 54, 0.10);
+        inset 0 1px 0 rgba(255, 255, 255, 0.88),
+        0 12px 24px rgba(24, 41, 61, 0.08);
+    }
+
+    .toolbar-button.danger {
+      background: rgba(255, 247, 245, 0.92);
+      color: #ab4f42;
+      border-color: rgba(171, 79, 66, 0.16);
+    }
+
+    .menu-button {
+      border: 1px solid rgba(26, 82, 135, 0.18);
+      background: linear-gradient(135deg, #173e73 0%, #2673b4 100%);
+      color: #ffffff;
+      box-shadow: 0 18px 30px rgba(23, 62, 115, 0.24);
+    }
+
+    .toolbar-button:hover,
+    .menu-button:hover {
+      transform: translateY(-1px);
       filter: brightness(1.02);
     }
 
@@ -166,40 +238,7 @@
       opacity: 0.45;
       cursor: not-allowed;
       transform: none;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.84),
-        0 10px 20px rgba(23, 37, 54, 0.06);
       filter: none;
-    }
-
-    .toolbar-button.danger {
-      border-color: rgba(207, 87, 87, 0.16);
-      background: rgba(255, 244, 244, 0.92);
-      color: #a44545;
-    }
-
-    .menu-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 18px;
-      border: 1px solid rgba(15, 108, 171, 0.12);
-      border-radius: 18px;
-      background: linear-gradient(135deg, #17334f 0%, #0f6cab 100%);
-      color: #ffffff;
-      font: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      cursor: pointer;
-      box-shadow: 0 18px 30px rgba(15, 76, 134, 0.22);
-      transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
-    }
-
-    .menu-button:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 22px 34px rgba(15, 76, 134, 0.26);
-      filter: brightness(1.03);
     }
 
     .menu-button svg {
@@ -209,83 +248,157 @@
     .board-shell {
       min-height: 0;
       position: relative;
-      padding: 10px;
-      border-radius: 38px;
-      border: 1px solid rgba(255, 255, 255, 0.72);
+      z-index: 3;
+      isolation: isolate;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 22px;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
       background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.24)),
-        radial-gradient(circle at top, rgba(255, 255, 255, 0.45), transparent 58%);
+        linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.24)),
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.38), transparent 55%);
       box-shadow:
-        0 26px 60px rgba(18, 32, 48, 0.10),
-        inset 0 1px 0 rgba(255, 255, 255, 0.72);
-      overflow: hidden;
+        0 28px 68px rgba(24, 41, 61, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.82);
+      overflow: auto;
     }
 
     .board-shell::before,
     .board-shell::after {
       content: "";
       position: absolute;
-      inset: 0;
       pointer-events: none;
     }
 
     .board-shell::before {
+      inset: 0;
       background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.34), transparent 35%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent 32%),
         repeating-linear-gradient(
           135deg,
-          rgba(255, 255, 255, 0.12) 0 16px,
-          rgba(255, 255, 255, 0.00) 16px 32px
+          rgba(255, 255, 255, 0.08) 0 18px,
+          rgba(255, 255, 255, 0) 18px 36px
         );
-      opacity: 0.42;
+      opacity: 0.46;
     }
 
     .board-shell::after {
-      inset: auto auto -110px -70px;
+      left: -80px;
+      bottom: -110px;
       width: 320px;
       height: 320px;
       border-radius: 999px;
-      background: radial-gradient(circle, rgba(15, 108, 171, 0.12), transparent 70%);
-      filter: blur(10px);
+      background: radial-gradient(circle, rgba(31, 111, 178, 0.12), transparent 70%);
+      filter: blur(8px);
     }
 
     .board {
+      --columns: 1;
       position: relative;
       z-index: 1;
-      height: 100%;
+      width: min(100%, 1580px);
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+      gap: 22px;
+      align-content: start;
+      align-items: start;
+    }
+
+    .board.is-empty {
+      width: min(100%, 760px);
+      grid-template-columns: minmax(0, 1fr);
+      place-items: stretch;
+    }
+
+    .board[data-columns="1"] {
+      width: min(100%, 980px);
+    }
+
+    .board[data-columns="2"] {
+      width: min(100%, 1320px);
+    }
+
+    .board[data-columns="3"] {
+      width: min(100%, 1540px);
+    }
+
+    .board[data-columns="1"] .floor-card,
+    .board[data-columns="2"] .floor-card {
+      padding: 28px;
+    }
+
+    .board[data-columns="1"] .floor-label h2,
+    .board[data-columns="2"] .floor-label h2 {
+      font-size: clamp(34px, 2.4vw, 46px);
+    }
+
+    .board[data-columns="1"] .name-cloud,
+    .board[data-columns="2"] .name-cloud {
+      --badge-width: 176px;
+      --badge-height: 84px;
+    }
+
+    .board[data-columns="1"] .name-badge,
+    .board[data-columns="2"] .name-badge {
+      padding: 0 16px;
+      font-size: 24px;
+    }
+
+    .board-empty-state {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 40px;
+      border-radius: 30px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(246, 249, 253, 0.78));
+      border: 1px dashed rgba(103, 123, 146, 0.28);
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84);
+    }
+
+    .board-empty-state strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 24px;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+
+    .board-empty-state p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--muted);
     }
 
     .floor-card {
-      --floor-bg-a: #fff8f4;
-      --floor-bg-b: #ffece4;
-      --floor-line: rgba(217, 132, 103, 0.24);
-      --floor-accent: #d8896f;
-      --floor-accent-deep: #8d5c52;
-      --floor-badge: #fff5ef;
-      --floor-shadow: rgba(216, 137, 111, 0.18);
-      --floor-glow: rgba(216, 137, 111, 0.22);
+      --floor-bg-a: #fff9f4;
+      --floor-bg-b: #ffece2;
+      --floor-accent: #de936d;
+      --floor-accent-deep: #85574a;
+      --floor-shadow: rgba(222, 147, 109, 0.18);
+      --floor-glow: rgba(222, 147, 109, 0.2);
       min-width: 0;
       min-height: 0;
-      position: relative;
       isolation: isolate;
       display: grid;
       grid-template-rows: auto 1fr;
-      gap: 16px;
-      padding: 18px;
-      border-radius: var(--radius-xl);
+      gap: 18px;
+      padding: 24px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.88);
       background:
-        linear-gradient(165deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.54) 26%, transparent 26%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.52) 26%, transparent 26%),
         linear-gradient(180deg, var(--floor-bg-a), var(--floor-bg-b));
-      border: 1px solid rgba(255, 255, 255, 0.92);
       box-shadow:
-        0 24px 42px rgba(23, 37, 54, 0.10),
-        inset 0 1px 0 rgba(255, 255, 255, 0.88);
+        0 24px 46px rgba(24, 41, 61, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
       overflow: hidden;
-      transition: transform 180ms ease, box-shadow 180ms ease;
-      animation: card-enter 420ms ease both;
+      position: relative;
+      animation: card-enter 360ms ease both;
     }
 
     .floor-card::before,
@@ -293,155 +406,165 @@
       content: "";
       position: absolute;
       pointer-events: none;
+      z-index: 0;
     }
 
     .floor-card::before {
-      inset: -40px auto auto -30px;
-      width: 140px;
-      height: 140px;
+      top: -46px;
+      left: -24px;
+      width: 150px;
+      height: 150px;
       border-radius: 999px;
       background: radial-gradient(circle, var(--floor-glow), transparent 72%);
-      filter: blur(6px);
-      z-index: -1;
+      filter: blur(8px);
     }
 
     .floor-card::after {
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.34), transparent 26%),
-        linear-gradient(120deg, rgba(255, 255, 255, 0.20), transparent 40%);
-      opacity: 0.9;
-      z-index: -1;
+      right: -60px;
+      bottom: -90px;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.4), transparent 70%);
     }
 
     .floor-card:hover {
-      transform: translateY(-3px);
-      box-shadow:
-        0 30px 48px rgba(23, 37, 54, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      transform: translateY(-2px);
     }
 
-    .floor-card[data-floor="6F"] {
-      --floor-bg-a: #fff8f5;
-      --floor-bg-b: #ffe8de;
-      --floor-line: rgba(220, 139, 112, 0.26);
-      --floor-accent: #de8b70;
-      --floor-accent-deep: #8f5b52;
-      --floor-badge: #fff5ee;
-      --floor-shadow: rgba(222, 139, 112, 0.16);
-      --floor-glow: rgba(222, 139, 112, 0.24);
+    .floor-head,
+    .floor-body {
+      position: relative;
+      z-index: 1;
+    }
+
+    .floor-card[data-floor="6.1F"] {
+      --floor-bg-a: #fff9f5;
+      --floor-bg-b: #ffe9de;
+      --floor-accent: #df8f70;
+      --floor-accent-deep: #865146;
+      --floor-shadow: rgba(223, 143, 112, 0.18);
+      --floor-glow: rgba(223, 143, 112, 0.22);
+    }
+
+    .floor-card[data-floor="6.3F"] {
+      --floor-bg-a: #fffaf0;
+      --floor-bg-b: #ffe9c9;
+      --floor-accent: #dbab58;
+      --floor-accent-deep: #88622a;
+      --floor-shadow: rgba(219, 171, 88, 0.16);
+      --floor-glow: rgba(219, 171, 88, 0.2);
     }
 
     .floor-card[data-floor="7.1F"] {
-      --floor-bg-a: #fff9ef;
-      --floor-bg-b: #ffefcf;
-      --floor-line: rgba(221, 174, 84, 0.26);
-      --floor-accent: #dda94d;
-      --floor-accent-deep: #8e6a2d;
-      --floor-badge: #fff8e9;
-      --floor-shadow: rgba(221, 169, 77, 0.16);
-      --floor-glow: rgba(221, 169, 77, 0.22);
+      --floor-bg-a: #f7fbf4;
+      --floor-bg-b: #e3f2dd;
+      --floor-accent: #6bab6f;
+      --floor-accent-deep: #427047;
+      --floor-shadow: rgba(107, 171, 111, 0.16);
+      --floor-glow: rgba(107, 171, 111, 0.2);
     }
 
     .floor-card[data-floor="7.2F"] {
-      --floor-bg-a: #f3fbf6;
-      --floor-bg-b: #ddf4e6;
-      --floor-line: rgba(92, 172, 126, 0.24);
-      --floor-accent: #66b583;
-      --floor-accent-deep: #417457;
-      --floor-badge: #eefaf2;
-      --floor-shadow: rgba(102, 181, 131, 0.16);
-      --floor-glow: rgba(102, 181, 131, 0.22);
+      --floor-bg-a: #f3fbff;
+      --floor-bg-b: #dcefff;
+      --floor-accent: #6da0df;
+      --floor-accent-deep: #496891;
+      --floor-shadow: rgba(109, 160, 223, 0.16);
+      --floor-glow: rgba(109, 160, 223, 0.22);
     }
 
     .floor-card[data-floor="7.3F"] {
-      --floor-bg-a: #f3f9ff;
-      --floor-bg-b: #deedff;
-      --floor-line: rgba(97, 149, 216, 0.24);
-      --floor-accent: #6f9cdf;
-      --floor-accent-deep: #4a6592;
-      --floor-badge: #eef5ff;
-      --floor-shadow: rgba(111, 156, 223, 0.16);
-      --floor-glow: rgba(111, 156, 223, 0.22);
+      --floor-bg-a: #f7f8ff;
+      --floor-bg-b: #e4e8ff;
+      --floor-accent: #8388d8;
+      --floor-accent-deep: #595ea2;
+      --floor-shadow: rgba(131, 136, 216, 0.16);
+      --floor-glow: rgba(131, 136, 216, 0.2);
     }
 
     .floor-card[data-floor="8F"] {
-      --floor-bg-a: #faf5ff;
-      --floor-bg-b: #efe2ff;
-      --floor-line: rgba(153, 118, 202, 0.24);
-      --floor-accent: #a381d2;
-      --floor-accent-deep: #6d5497;
-      --floor-badge: #f7f0ff;
-      --floor-shadow: rgba(163, 129, 210, 0.16);
-      --floor-glow: rgba(163, 129, 210, 0.22);
+      --floor-bg-a: #fff7fb;
+      --floor-bg-b: #f7dff0;
+      --floor-accent: #d080b2;
+      --floor-accent-deep: #8a4d74;
+      --floor-shadow: rgba(208, 128, 178, 0.16);
+      --floor-glow: rgba(208, 128, 178, 0.2);
     }
 
     .floor-card:nth-child(2) {
-      animation-delay: 40ms;
+      animation-delay: 30ms;
     }
 
     .floor-card:nth-child(3) {
-      animation-delay: 80ms;
+      animation-delay: 60ms;
     }
 
     .floor-card:nth-child(4) {
-      animation-delay: 120ms;
+      animation-delay: 90ms;
     }
 
     .floor-card:nth-child(5) {
-      animation-delay: 160ms;
+      animation-delay: 120ms;
+    }
+
+    .floor-card:nth-child(6) {
+      animation-delay: 150ms;
     }
 
     .floor-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .floor-label {
+      min-width: 0;
     }
 
     .floor-label h2 {
       margin: 0;
-      font-size: clamp(24px, 1.45vw, 30px);
+      font-size: clamp(28px, 2vw, 38px);
       line-height: 1;
-      letter-spacing: -0.05em;
-      font-weight: 800;
+      letter-spacing: -0.06em;
+      font-weight: 900;
       color: var(--text);
-      text-shadow: 0 6px 16px rgba(255, 255, 255, 0.65);
     }
 
     .floor-label p {
-      margin: 8px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-      opacity: 1;
-      font-weight: 600;
+      margin: 10px 0 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--floor-accent-deep);
+      letter-spacing: -0.02em;
     }
 
     .count-badge {
       flex-shrink: 0;
-      padding: 10px 12px;
+      min-width: 78px;
+      padding: 12px 16px;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.76));
-      border: 1px solid rgba(96, 114, 135, 0.18);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1;
-      white-space: nowrap;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 250, 253, 0.88));
+      border: 1px solid rgba(64, 90, 119, 0.14);
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.72),
-        0 10px 18px rgba(23, 37, 54, 0.08);
+        inset 0 1px 0 rgba(255, 255, 255, 0.86),
+        0 12px 22px var(--floor-shadow);
     }
 
     .floor-body {
       min-height: 0;
       overflow: auto;
-      padding-right: 2px;
+      padding-right: 4px;
     }
 
     .floor-body::-webkit-scrollbar,
     .drawer-body::-webkit-scrollbar {
       width: 10px;
+      height: 10px;
     }
 
     .floor-body::-webkit-scrollbar-thumb,
@@ -449,64 +572,102 @@
       border: 3px solid transparent;
       border-radius: 999px;
       background-clip: padding-box;
-      background-color: rgba(96, 114, 135, 0.28);
+      background-color: rgba(103, 123, 146, 0.28);
     }
 
     .name-cloud {
-      display: flex;
-      flex-wrap: wrap;
+      --badge-width: 152px;
+      --badge-height: 72px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(var(--badge-width), var(--badge-width)));
+      grid-auto-rows: var(--badge-height);
+      justify-content: start;
       align-content: flex-start;
-      gap: 10px;
+      column-gap: 20px;
+      row-gap: 18px;
+      padding: 6px 4px 10px;
       min-height: 100%;
     }
 
     .name-badge {
-      display: inline-flex;
+      position: relative;
+      display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
-      padding: 11px 16px;
-      border-radius: 999px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.86));
-      border: 1px solid rgba(96, 114, 135, 0.16);
+      width: var(--badge-width);
+      height: var(--badge-height);
+      padding: 0 14px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 251, 255, 0.9));
+      border: 1px solid rgba(64, 90, 119, 0.14);
       box-shadow:
-        0 12px 22px rgba(23, 37, 54, 0.07),
-        inset 0 1px 0 rgba(255, 255, 255, 0.78);
-      font-size: 17px;
-      line-height: 1;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text);
+        0 12px 22px rgba(24, 41, 61, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      color: #1d3047;
+      font-size: 23px;
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      text-align: center;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .name-badge::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0));
+    }
+
+    .name-badge[data-name-size="long"] {
+      font-size: 21px;
+    }
+
+    .name-badge[data-name-size="xlong"] {
+      font-size: 19px;
+      letter-spacing: -0.06em;
+    }
+
+    .name-badge[data-name-size="xxlong"] {
+      font-size: 17px;
+      letter-spacing: -0.07em;
     }
 
     .empty-state {
       height: 100%;
-      min-height: 180px;
+      min-height: 220px;
       display: grid;
       place-items: center;
-      padding: 24px 16px;
-      border: 1px dashed rgba(96, 114, 135, 0.24);
-      border-radius: 24px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.44));
+      padding: 28px 20px;
+      border-radius: 26px;
+      border: 1px dashed rgba(103, 123, 146, 0.24);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.46));
       text-align: center;
-      color: var(--muted);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.76);
     }
 
     .empty-state strong {
       display: block;
-      margin-bottom: 8px;
-      color: var(--text);
-      font-size: 16px;
+      margin-bottom: 10px;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .empty-state span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
     }
 
     .drawer-backdrop {
       position: fixed;
       inset: 0;
       z-index: 20;
-      background: rgba(14, 24, 37, 0.34);
+      background: rgba(16, 24, 36, 0.34);
       opacity: 0;
       pointer-events: none;
       transition: opacity 220ms ease;
@@ -522,39 +683,46 @@
       top: 0;
       right: 0;
       z-index: 21;
-      width: min(520px, 92vw);
+      width: min(560px, 94vw);
       height: 100%;
       display: grid;
       grid-template-rows: auto 1fr auto;
-      background: rgba(246, 249, 253, 0.96);
-      border-left: 1px solid rgba(255, 255, 255, 0.82);
-      box-shadow: -24px 0 60px rgba(18, 32, 48, 0.18);
-      backdrop-filter: blur(18px);
+      background: rgba(245, 249, 253, 0.98);
+      border-left: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow: -26px 0 60px rgba(24, 41, 61, 0.18);
+      backdrop-filter: blur(20px);
       transform: translateX(100%);
-      transition: transform 240ms ease;
+      transition: transform 240ms ease, opacity 240ms ease, filter 240ms ease;
     }
 
     .drawer.is-open {
       transform: translateX(0);
     }
 
+    #editorForm {
+      min-height: 0;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      overflow: hidden;
+    }
+
     .drawer-header,
     .drawer-footer {
-      padding: 24px 24px 18px;
+      padding: 26px 26px 20px;
     }
 
     .drawer-header {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
       border-bottom: 1px solid var(--line);
     }
 
     .drawer-kicker {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.16em;
       color: var(--accent-deep);
       text-transform: uppercase;
@@ -562,31 +730,30 @@
 
     .drawer-header h2 {
       margin: 0;
-      font-size: 28px;
-      line-height: 1.08;
+      font-size: 30px;
+      line-height: 1.05;
       letter-spacing: -0.05em;
     }
 
     .drawer-header p {
-      margin: 10px 0 0;
-      font-size: 14px;
-      line-height: 1.55;
+      margin: 12px 0 0;
       color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
     }
 
     .icon-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 42px;
-      height: 42px;
-      border: 1px solid var(--line);
+      width: 44px;
+      height: 44px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--text);
-      font: inherit;
       cursor: pointer;
-      transition: background 160ms ease, transform 160ms ease;
+      transition: transform 160ms ease, background 160ms ease;
     }
 
     .icon-button:hover {
@@ -597,7 +764,8 @@
     .drawer-body {
       min-height: 0;
       overflow: auto;
-      padding: 18px 24px 10px;
+      scrollbar-gutter: stable;
+      padding: 18px 26px 10px;
     }
 
     .editor-grid {
@@ -607,52 +775,120 @@
 
     .editor-card {
       display: grid;
-      gap: 10px;
+      gap: 14px;
       padding: 18px;
-      border-radius: 22px;
+      border-radius: 24px;
       background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      box-shadow: 0 14px 30px rgba(23, 37, 54, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 16px 34px rgba(24, 41, 61, 0.06);
+      transition: opacity 160ms ease, transform 160ms ease, border-color 160ms ease;
+    }
+
+    .editor-card[data-active="false"] {
+      opacity: 0.72;
     }
 
     .editor-card-header {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .editor-card strong {
-      font-size: 21px;
+    .editor-title strong {
+      display: block;
+      font-size: 24px;
       line-height: 1;
       letter-spacing: -0.04em;
     }
 
-    .editor-card span {
+    .editor-title span {
+      display: block;
+      margin-top: 8px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+
+    .editor-helper {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .toggle-track {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(118, 137, 158, 0.32);
+      transition: background 160ms ease;
+    }
+
+    .toggle-track::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 6px 12px rgba(24, 41, 61, 0.18);
+      transition: transform 160ms ease;
+    }
+
+    .toggle input:checked + .toggle-track {
+      background: linear-gradient(135deg, #1d5fa1, #2a84c7);
+    }
+
+    .toggle input:checked + .toggle-track::before {
+      transform: translateX(20px);
+    }
+
+    .toggle-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: -0.01em;
     }
 
     .editor-card textarea {
       width: 100%;
-      min-height: 108px;
+      min-height: 118px;
       resize: vertical;
       border: 1px solid var(--line-strong);
       border-radius: 18px;
-      background: rgba(250, 252, 255, 0.95);
-      padding: 14px 16px;
+      background: rgba(250, 252, 255, 0.96);
+      padding: 15px 16px;
+      color: var(--text);
       font: inherit;
       font-size: 15px;
-      line-height: 1.55;
-      color: var(--text);
+      line-height: 1.65;
       outline: none;
       transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
     }
 
     .editor-card textarea:focus {
-      border-color: rgba(15, 108, 171, 0.34);
-      box-shadow: 0 0 0 5px rgba(15, 108, 171, 0.08);
+      border-color: rgba(31, 111, 178, 0.34);
+      box-shadow: 0 0 0 5px rgba(31, 111, 178, 0.08);
       background: #ffffff;
     }
 
@@ -666,20 +902,21 @@
       justify-content: space-between;
       gap: 16px;
       border-top: 1px solid var(--line);
-      background: rgba(246, 249, 253, 0.92);
+      background: rgba(245, 249, 253, 0.96);
     }
 
     .save-status {
       margin: 0;
-      font-size: 13px;
-      line-height: 1.5;
       color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
     }
 
     .footer-actions {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .secondary-button,
@@ -689,21 +926,22 @@
       padding: 13px 18px;
       font: inherit;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       cursor: pointer;
-      transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+      transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
     }
 
     .secondary-button {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--text);
-      box-shadow: inset 0 0 0 1px rgba(96, 114, 135, 0.18);
+      box-shadow: inset 0 0 0 1px rgba(103, 123, 146, 0.18);
     }
 
     .primary-button {
-      background: linear-gradient(135deg, var(--accent-deep), var(--accent));
+      background: linear-gradient(135deg, #173f73 0%, #2673b4 100%);
       color: #ffffff;
-      box-shadow: 0 14px 24px rgba(15, 76, 134, 0.22);
+      box-shadow: 0 16px 28px rgba(23, 63, 115, 0.24);
     }
 
     .secondary-button:hover,
@@ -715,7 +953,7 @@
     @keyframes card-enter {
       from {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(16px);
       }
 
       to {
@@ -724,40 +962,121 @@
       }
     }
 
-    @media (max-width: 1480px) {
-      body {
-        min-width: 1260px;
+    @keyframes title-sheen {
+      0% {
+        background-position: 160% 0;
+        opacity: 0;
       }
 
-      .app {
-        padding: 14px;
+      12% {
+        opacity: 0.95;
       }
 
-      .topbar {
-        padding: 18px 22px;
+      42% {
+        opacity: 0.36;
       }
 
-      .topbar-actions {
-        gap: 8px;
-      }
-
-      .board {
-        gap: 12px;
-      }
-
-      .floor-card {
-        padding: 16px;
-      }
-
-      .name-badge {
-        font-size: 16px;
-        min-height: 42px;
+      100% {
+        background-position: -40% 0;
+        opacity: 0;
       }
     }
 
-    @media (max-width: 1280px) {
+    @keyframes title-float {
+      0%,
+      100% {
+        transform: translateY(0);
+        filter: drop-shadow(0 14px 22px rgba(205, 106, 53, 0.24));
+      }
+
+      50% {
+        transform: translateY(-2px);
+        filter: drop-shadow(0 18px 28px rgba(205, 106, 53, 0.28));
+      }
+    }
+
+    @keyframes title-bar-glow {
+      0%,
+      100% {
+        transform: scaleX(1);
+        box-shadow:
+          0 14px 28px rgba(221, 123, 68, 0.22),
+          0 4px 10px rgba(23, 56, 92, 0.14);
+      }
+
+      50% {
+        transform: scaleX(1.03);
+        box-shadow:
+          0 18px 32px rgba(221, 123, 68, 0.28),
+          0 6px 12px rgba(23, 56, 92, 0.16);
+      }
+    }
+
+    @media (max-width: 1320px) {
       body {
         overflow: auto;
+      }
+
+      .app {
+        min-width: 1120px;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .app {
+        min-width: 0;
+        padding: 16px;
+      }
+
+      .hero {
+        padding: 22px;
+        border-radius: 28px;
+      }
+
+      .hero h1 {
+        font-size: clamp(28px, 8vw, 40px);
+        white-space: normal;
+      }
+
+      .hero h1::before,
+      .hero h1::after {
+        width: 56px;
+      }
+
+      .board-shell {
+        padding: 14px;
+      }
+
+      .board {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .topbar-actions {
+        justify-content: flex-start;
+      }
+
+      .drawer {
+        width: 100%;
+      }
+
+      .drawer-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .footer-actions {
+        justify-content: stretch;
+      }
+
+      .secondary-button,
+      .primary-button {
+        flex: 1;
       }
     }
   </style>
@@ -766,21 +1085,26 @@
   <div class="ambient" aria-hidden="true"></div>
 
   <div class="app">
-    <header class="topbar">
-      <div class="title-stack">
-        <h1>GWJ2 OB 집품층 근무 배치</h1>
+    <header class="hero">
+      <div class="hero-copy twelve">
+        <p class="eyebrow">GWJ2 OB Floor Planner</p>
+        <h1>GWJ2 OB 집품층 배정</h1>
+        <p class="hero-description">
+          필요한 층만 켜서 보드에 집중하고, 숨긴 층의 입력값은 그대로 유지하세요.
+          층 노출과 인원 편집을 한 패널에서 빠르게 관리할 수 있게 정리했습니다.
+        </p>
       </div>
 
       <div class="topbar-actions">
         <button class="toolbar-button" id="undoButton" type="button" disabled>되돌리기</button>
-        <button class="toolbar-button danger" id="clearAllButton" type="button">전체 삭제</button>
+        <button class="toolbar-button danger" id="clearAllButton" type="button">전체 비우기</button>
         <button class="menu-button" id="openDrawerButton" type="button" aria-controls="editorDrawer" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M4 7H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
             <path d="M4 12H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
             <path d="M4 17H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
           </svg>
-          메뉴
+          보드 설정
         </button>
       </div>
     </header>
@@ -795,12 +1119,15 @@
   <aside class="drawer" id="editorDrawer" aria-hidden="true">
     <div class="drawer-header">
       <div>
-        <p class="drawer-kicker">Edit Panel</p>
-        <h2>층별 일괄 등록</h2>
-        <p>쉼표 또는 줄바꿈으로 여러 사원님 성함을 한 번에 입력한 뒤 적용하면 즉시 화면과 저장값이 함께 갱신됩니다.</p>
+        <p class="drawer-kicker">Board Settings</p>
+        <h2>층 노출 및 인원 설정</h2>
+        <p>
+          스위치로 보드에 띄울 층을 고르고, 각 층 인원은 쉼표 또는 줄바꿈으로 입력하세요.
+          비활성 층은 보드에서만 숨겨지고 입력값은 유지됩니다.
+        </p>
       </div>
 
-      <button class="icon-button" id="closeDrawerButton" type="button" aria-label="입력 패널 닫기">
+      <button class="icon-button" id="closeDrawerButton" type="button" aria-label="설정 패널 닫기">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
           <path d="M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
@@ -810,64 +1137,35 @@
 
     <form id="editorForm">
       <div class="drawer-body">
-        <div class="editor-grid">
-          <label class="editor-card">
-            <div class="editor-card-header">
-              <strong>6F</strong>
-              <span>쉼표/줄바꿈 일괄 입력</span>
-            </div>
-            <textarea data-floor-input="6F" spellcheck="false" placeholder="예시&#10;김김김, 나나나, 다다다&#10;&#10;또는&#10;김김김&#10;나나나&#10;다다다"></textarea>
-          </label>
-
-          <label class="editor-card">
-            <div class="editor-card-header">
-              <strong>7.1F</strong>
-              <span>쉼표/줄바꿈 일괄 입력</span>
-            </div>
-            <textarea data-floor-input="7.1F" spellcheck="false" placeholder="예시&#10;김김김, 나나나, 다다다&#10;&#10;또는&#10;김김김&#10;나나나&#10;다다다"></textarea>
-          </label>
-
-          <label class="editor-card">
-            <div class="editor-card-header">
-              <strong>7.2F</strong>
-              <span>쉼표/줄바꿈 일괄 입력</span>
-            </div>
-            <textarea data-floor-input="7.2F" spellcheck="false" placeholder="예시&#10;김김김, 나나나, 다다다&#10;&#10;또는&#10;김김김&#10;나나나&#10;다다다"></textarea>
-          </label>
-
-          <label class="editor-card">
-            <div class="editor-card-header">
-              <strong>7.3F</strong>
-              <span>쉼표/줄바꿈 일괄 입력</span>
-            </div>
-            <textarea data-floor-input="7.3F" spellcheck="false" placeholder="예시&#10;김김김, 나나나, 다다다&#10;&#10;또는&#10;김김김&#10;나나나&#10;다다다"></textarea>
-          </label>
-
-          <label class="editor-card">
-            <div class="editor-card-header">
-              <strong>8F</strong>
-              <span>쉼표/줄바꿈 일괄 입력</span>
-            </div>
-            <textarea data-floor-input="8F" spellcheck="false" placeholder="예시&#10;김김김, 나나나, 다다다&#10;&#10;또는&#10;김김김&#10;나나나&#10;다다다"></textarea>
-          </label>
-        </div>
+        <div class="editor-grid" id="editorGrid"></div>
       </div>
 
       <div class="drawer-footer">
-        <p class="save-status" id="saveStatus">적용한 명단은 이 브라우저에 자동 저장됩니다.</p>
+        <p class="save-status" id="saveStatus">변경 내용은 저장 버튼을 누르면 브라우저에 자동 저장됩니다.</p>
 
         <div class="footer-actions">
           <button class="secondary-button" id="closeOnlyButton" type="button">닫기</button>
-          <button class="primary-button" type="submit">적용하고 저장</button>
+          <button class="primary-button" type="submit">보드에 적용하고 저장</button>
         </div>
       </div>
     </form>
   </aside>
 
   <script>
-    const FLOORS = ["6F", "7.1F", "7.2F", "7.3F", "8F"];
-    const STORAGE_KEY = "gwj2-ob-floor-sheet-v2";
-    const UNDO_STORAGE_KEY = "gwj2-ob-floor-sheet-v2-undo";
+    const FLOOR_META = [
+      { id: "6.1F", label: "6.1F" },
+      { id: "6.3F", label: "6.3F" },
+      { id: "7.1F", label: "7.1F" },
+      { id: "7.2F", label: "7.2F" },
+      { id: "7.3F", label: "7.3F" },
+      { id: "8F", label: "8F" }
+    ];
+
+    const FLOORS = FLOOR_META.map((floor) => floor.id);
+    const STORAGE_KEY = "gwj2-ob-floor-sheet-v3";
+    const LEGACY_STORAGE_KEYS = ["gwj2-ob-floor-sheet-v2"];
+    const UNDO_STORAGE_KEY = "gwj2-ob-floor-sheet-v3-undo";
+    const LEGACY_UNDO_STORAGE_KEYS = ["gwj2-ob-floor-sheet-v2-undo"];
 
     const board = document.getElementById("board");
     const drawer = document.getElementById("editorDrawer");
@@ -878,23 +1176,90 @@
     const closeDrawerButton = document.getElementById("closeDrawerButton");
     const closeOnlyButton = document.getElementById("closeOnlyButton");
     const editorForm = document.getElementById("editorForm");
+    const editorGrid = document.getElementById("editorGrid");
     const saveStatus = document.getElementById("saveStatus");
+
+    function createFloorState(active = true, names = []) {
+      return {
+        active,
+        names: [...names]
+      };
+    }
 
     function createInitialState() {
       return {
-        floors: Object.fromEntries(FLOORS.map((floor) => [floor, []])),
+        floors: Object.fromEntries(FLOORS.map((floor) => [floor, createFloorState(true, [])])),
         updatedAt: null
       };
     }
 
+    function normalizeNames(value) {
+      if (!Array.isArray(value)) {
+        return [];
+      }
+
+      return value
+        .map((name) => String(name).trim())
+        .filter(Boolean);
+    }
+
+    function normalizeState(source) {
+      const initial = createInitialState();
+
+      if (!source || typeof source !== "object") {
+        return initial;
+      }
+
+      const rawFloors = source.floors && typeof source.floors === "object"
+        ? source.floors
+        : {};
+
+      const hasSplitSix =
+        Object.prototype.hasOwnProperty.call(rawFloors, "6.1F") ||
+        Object.prototype.hasOwnProperty.call(rawFloors, "6.3F");
+
+      const legacySixNames = normalizeNames(rawFloors["6F"]);
+
+      const floors = Object.fromEntries(
+        FLOORS.map((floor) => {
+          const rawValue = rawFloors[floor];
+
+          if (Array.isArray(rawValue)) {
+            return [floor, createFloorState(true, normalizeNames(rawValue))];
+          }
+
+          if (rawValue && typeof rawValue === "object") {
+            return [
+              floor,
+              createFloorState(rawValue.active !== false, normalizeNames(rawValue.names))
+            ];
+          }
+
+          if (!hasSplitSix && floor === "6.1F" && legacySixNames.length > 0) {
+            return [floor, createFloorState(true, legacySixNames)];
+          }
+
+          return [floor, createFloorState(initial.floors[floor].active, initial.floors[floor].names)];
+        })
+      );
+
+      return {
+        floors,
+        updatedAt: source.updatedAt || null
+      };
+    }
+
     function cloneState(source) {
-      const base = source && source.floors ? source : createInitialState();
+      const normalized = normalizeState(source);
 
       return {
         floors: Object.fromEntries(
-          FLOORS.map((floor) => [floor, Array.isArray(base.floors[floor]) ? [...base.floors[floor]] : []])
+          FLOORS.map((floor) => {
+            const floorState = normalized.floors[floor] || createFloorState();
+            return [floor, createFloorState(floorState.active, floorState.names)];
+          })
         ),
-        updatedAt: base.updatedAt || null
+        updatedAt: normalized.updatedAt || null
       };
     }
 
@@ -907,48 +1272,40 @@
 
     function formatSavedAt(value) {
       if (!value) {
-        return "적용한 명단은 이 브라우저에 자동 저장됩니다.";
+        return "변경 내용은 저장 버튼을 누르면 브라우저에 자동 저장됩니다.";
       }
 
       try {
         return `마지막 저장: ${new Date(value).toLocaleString("ko-KR")}`;
       } catch (error) {
-        return "적용한 명단은 이 브라우저에 자동 저장됩니다.";
+        return "변경 내용은 저장 버튼을 누르면 브라우저에 자동 저장됩니다.";
       }
+    }
+
+    function readStoredObject(primaryKey, legacyKeys = []) {
+      for (const key of [primaryKey, ...legacyKeys]) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) {
+            continue;
+          }
+
+          return JSON.parse(raw);
+        } catch (error) {
+          continue;
+        }
+      }
+
+      return null;
     }
 
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          return createInitialState();
-        }
-
-        const parsed = JSON.parse(raw);
-        const floors = Object.fromEntries(
-          FLOORS.map((floor) => [floor, Array.isArray(parsed?.floors?.[floor]) ? parsed.floors[floor] : []])
-        );
-
-        return {
-          floors,
-          updatedAt: parsed?.updatedAt || null
-        };
-      } catch (error) {
-        return createInitialState();
-      }
+      return normalizeState(readStoredObject(STORAGE_KEY, LEGACY_STORAGE_KEYS));
     }
 
     function loadUndoState() {
-      try {
-        const raw = localStorage.getItem(UNDO_STORAGE_KEY);
-        if (!raw) {
-          return null;
-        }
-
-        return cloneState(JSON.parse(raw));
-      } catch (error) {
-        return null;
-      }
+      const stored = readStoredObject(UNDO_STORAGE_KEY, LEGACY_UNDO_STORAGE_KEYS);
+      return stored ? cloneState(stored) : null;
     }
 
     function saveState(nextState) {
@@ -980,23 +1337,50 @@
       undoButton.disabled = !undoState;
     }
 
-    function buildStateFromFloors(floors) {
-      return {
-        floors: Object.fromEntries(
-          FLOORS.map((floor) => [floor, Array.isArray(floors[floor]) ? [...floors[floor]] : []])
-        ),
-        updatedAt: new Date().toISOString()
-      };
+    function getFloorInput(floor) {
+      return document.querySelector(`[data-floor-input="${floor}"]`);
     }
 
-    let state = loadState();
-    let undoState = loadUndoState();
+    function getFloorToggle(floor) {
+      return document.querySelector(`[data-floor-active="${floor}"]`);
+    }
+
+    function getFloorCard(floor) {
+      return document.querySelector(`[data-floor-card="${floor}"]`);
+    }
+
+    function getFloorHelper(floor) {
+      return document.querySelector(`[data-floor-helper="${floor}"]`);
+    }
+
+    function getActiveFloors(sourceState = state) {
+      return FLOORS.filter((floor) => sourceState.floors[floor]?.active);
+    }
 
     function renderBoard() {
       board.innerHTML = "";
 
-      FLOORS.forEach((floor) => {
-        const names = state.floors[floor] || [];
+      const activeFloors = getActiveFloors();
+      board.style.setProperty("--columns", String(Math.max(activeFloors.length, 1)));
+      board.dataset.columns = String(Math.max(activeFloors.length, 1));
+
+      if (activeFloors.length === 0) {
+        board.classList.add("is-empty");
+        board.innerHTML = `
+          <section class="board-empty-state">
+            <div>
+              <strong>표시할 층이 아직 없습니다</strong>
+              <p>오른쪽 상단의 보드 설정에서 1개 이상의 층을 활성화하면<br>선택한 층만 가운데 정렬로 표시됩니다.</p>
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      board.classList.remove("is-empty");
+
+      activeFloors.forEach((floor) => {
+        const names = state.floors[floor]?.names || [];
         const card = document.createElement("section");
         card.className = "floor-card";
         card.dataset.floor = floor;
@@ -1022,7 +1406,7 @@
             <div class="empty-state">
               <div>
                 <strong>등록된 인원이 없습니다</strong>
-                <span>오른쪽 상단 메뉴에서 이 층의 이름을 입력해 주세요.</span>
+                <span>보드 설정에서 이 층의 이름을 입력하면<br>즉시 화면에 반영됩니다.</span>
               </div>
             </div>
           `;
@@ -1034,6 +1418,16 @@
             const badge = document.createElement("span");
             badge.className = "name-badge";
             badge.textContent = name;
+            const nameLength = Array.from(name).length;
+
+            if (nameLength >= 8) {
+              badge.dataset.nameSize = "xxlong";
+            } else if (nameLength >= 6) {
+              badge.dataset.nameSize = "xlong";
+            } else if (nameLength >= 5) {
+              badge.dataset.nameSize = "long";
+            }
+
             cloud.appendChild(badge);
           });
 
@@ -1045,17 +1439,70 @@
       });
     }
 
+    function updateEditorCardAppearance(floor, active) {
+      const card = getFloorCard(floor);
+      const helper = getFloorHelper(floor);
+
+      if (card) {
+        card.dataset.active = active ? "true" : "false";
+      }
+
+      if (helper) {
+        helper.textContent = active
+          ? "보드에 표시 중입니다. 쉼표 또는 줄바꿈으로 이름을 입력하세요."
+          : "보드에서는 숨겨지지만 입력한 이름은 그대로 유지됩니다.";
+      }
+    }
+
     function syncFormWithState() {
       FLOORS.forEach((floor) => {
-        const textarea = document.querySelector(`[data-floor-input="${floor}"]`);
-        if (!textarea) {
-          return;
+        const textarea = getFloorInput(floor);
+        const toggle = getFloorToggle(floor);
+        const floorState = state.floors[floor] || createFloorState();
+
+        if (textarea) {
+          textarea.value = floorState.names.join("\n");
         }
 
-        textarea.value = (state.floors[floor] || []).join("\n");
+        if (toggle) {
+          toggle.checked = floorState.active;
+        }
+
+        updateEditorCardAppearance(floor, floorState.active);
       });
 
       saveStatus.textContent = formatSavedAt(state.updatedAt);
+    }
+
+    function buildStateFromForm() {
+      return {
+        floors: Object.fromEntries(
+          FLOORS.map((floor) => {
+            const textarea = getFloorInput(floor);
+            const toggle = getFloorToggle(floor);
+            return [
+              floor,
+              createFloorState(
+                Boolean(toggle?.checked),
+                parseNames(textarea ? textarea.value : "")
+              )
+            ];
+          })
+        ),
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function clearNamesButKeepVisibility() {
+      return {
+        floors: Object.fromEntries(
+          FLOORS.map((floor) => {
+            const floorState = state.floors[floor] || createFloorState();
+            return [floor, createFloorState(floorState.active, [])];
+          })
+        ),
+        updatedAt: new Date().toISOString()
+      };
     }
 
     function applyState(nextState, options = {}) {
@@ -1082,7 +1529,9 @@
       openDrawerButton.setAttribute("aria-expanded", "true");
       document.body.classList.add("drawer-open");
 
-      const firstField = document.querySelector('[data-floor-input="6F"]');
+      const firstActiveFloor = getActiveFloors()[0] || FLOORS[0];
+      const firstField = getFloorInput(firstActiveFloor) || getFloorInput(FLOORS[0]);
+
       if (firstField) {
         window.setTimeout(() => firstField.focus(), 120);
       }
@@ -1096,6 +1545,40 @@
       document.body.classList.remove("drawer-open");
       openDrawerButton.focus();
     }
+
+    function renderEditorGrid() {
+      editorGrid.innerHTML = FLOOR_META.map((floor) => `
+        <section class="editor-card" data-floor-card="${floor.id}" data-active="true">
+          <div class="editor-card-header">
+            <div class="editor-title">
+              <strong>${floor.label}</strong>
+              <span>보드 표시와 인원 입력을 함께 관리합니다.</span>
+            </div>
+
+            <label class="toggle">
+              <input type="checkbox" data-floor-active="${floor.id}">
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span class="toggle-label">보드 표시</span>
+            </label>
+          </div>
+
+          <p class="editor-helper" data-floor-helper="${floor.id}">
+            보드에 표시 중입니다. 쉼표 또는 줄바꿈으로 이름을 입력하세요.
+          </p>
+
+          <textarea
+            data-floor-input="${floor.id}"
+            spellcheck="false"
+            placeholder="예시&#10;김김김, 나나나, 다다다&#10;&#10;또는&#10;김김김&#10;나나나&#10;다다다"
+          ></textarea>
+        </section>
+      `).join("");
+    }
+
+    renderEditorGrid();
+
+    let state = loadState();
+    let undoState = loadUndoState();
 
     openDrawerButton.addEventListener("click", () => {
       syncFormWithState();
@@ -1113,23 +1596,37 @@
     });
 
     clearAllButton.addEventListener("click", () => {
-      const hasAnyNames = FLOORS.some((floor) => (state.floors[floor] || []).length > 0);
+      const hasAnyNames = FLOORS.some((floor) => (state.floors[floor]?.names || []).length > 0);
       if (!hasAnyNames) {
         return;
       }
 
-      const confirmed = window.confirm("모든 층의 이름을 전체 삭제할까요?");
+      const confirmed = window.confirm("모든 층의 이름을 비울까요? 층 활성화 상태는 그대로 유지됩니다.");
       if (!confirmed) {
         return;
       }
 
       saveUndoState(state);
-      applyState(buildStateFromFloors(Object.fromEntries(FLOORS.map((floor) => [floor, []]))));
+      applyState(clearNamesButKeepVisibility());
     });
 
     closeDrawerButton.addEventListener("click", closeDrawer);
     closeOnlyButton.addEventListener("click", closeDrawer);
     drawerBackdrop.addEventListener("click", closeDrawer);
+
+    editorGrid.addEventListener("change", (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLInputElement)) {
+        return;
+      }
+
+      const floor = target.dataset.floorActive;
+      if (!floor) {
+        return;
+      }
+
+      updateEditorCardAppearance(floor, target.checked);
+    });
 
     window.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && drawer.classList.contains("is-open")) {
@@ -1140,15 +1637,8 @@
     editorForm.addEventListener("submit", (event) => {
       event.preventDefault();
 
-      const nextFloors = Object.fromEntries(
-        FLOORS.map((floor) => {
-          const textarea = document.querySelector(`[data-floor-input="${floor}"]`);
-          return [floor, parseNames(textarea ? textarea.value : "")];
-        })
-      );
-
       saveUndoState(state);
-      applyState(buildStateFromFloors(nextFloors), { closePanel: true });
+      applyState(buildStateFromForm(), { closePanel: true });
     });
 
     renderBoard();
