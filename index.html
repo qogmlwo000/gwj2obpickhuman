@@ -2,32 +2,101 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>GWJ2 OB 집품층 근무 배치</title>
   <meta name="description" content="GWJ2 OB 집품층 근무 인원을 층별로 확인하고 공유하는 보드">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="집품층 배정">
   <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
   />
   <style>
+    /* ── 디자인 토큰 (iOS 시스템 컬러 기반) ── */
     :root {
-      --bg: #f7f8fa;
-      --card: #ffffff;
-      --card-border: #eceef1;
-      --text: #191f28;
-      --text-sub: #6b7684;
-      --text-faint: #8b95a1;
-      --accent: #3182f6;
-      --accent-soft: #e8f3ff;
-      --chip-bg: #f2f4f6;
-      --chip-text: #4e5968;
-      --danger: #f04438;
-      --danger-soft: #ffeceb;
-      --shadow: 0 1px 2px rgba(25, 31, 40, 0.04), 0 4px 16px rgba(25, 31, 40, 0.05);
-      --shadow-hover: 0 2px 4px rgba(25, 31, 40, 0.05), 0 12px 28px rgba(25, 31, 40, 0.1);
+      color-scheme: light dark;
+
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --label: #000000;
+      --label-2: rgba(60, 60, 67, 0.6);
+      --label-3: rgba(60, 60, 67, 0.3);
+      --separator: rgba(60, 60, 67, 0.29);
+      --fill: rgba(120, 120, 128, 0.12);
+      --fill-strong: rgba(120, 120, 128, 0.2);
+      --fill-quiet: rgba(116, 116, 128, 0.08);
+
+      --tint-ui: 0 122 255;
+      --tint: rgb(var(--tint-ui));
+      --tint-hover: #0068d9;
+      --destructive: #ff3b30;
+      --switch-on: #34c759;
+      --switch-off: #e9e9ea;
+
+      --chrome: rgba(249, 249, 249, 0.8);
+      --sheet-bg: #f2f2f7;
+      --sheet-cell: #ffffff;
+      --alert-bg: rgba(242, 242, 242, 0.86);
+      --soft-alpha: 0.15;
+
+      --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+      --font: -apple-system, BlinkMacSystemFont, "Pretendard Variable", Pretendard,
+        "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+      --font-rounded: ui-rounded, "SF Pro Rounded", var(--font);
     }
 
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --surface: #1c1c1e;
+        --label: #ffffff;
+        --label-2: rgba(235, 235, 245, 0.6);
+        --label-3: rgba(235, 235, 245, 0.3);
+        --separator: rgba(84, 84, 88, 0.65);
+        --fill: rgba(118, 118, 128, 0.24);
+        --fill-strong: rgba(118, 118, 128, 0.34);
+        --fill-quiet: rgba(118, 118, 128, 0.12);
+
+        --tint-ui: 10 132 255;
+        --tint-hover: #3d9bff;
+        --destructive: #ff453a;
+        --switch-on: #30d158;
+        --switch-off: #39393d;
+
+        --chrome: rgba(22, 22, 23, 0.8);
+        --sheet-bg: #1c1c1e;
+        --sheet-cell: #2c2c2e;
+        --alert-bg: rgba(37, 37, 37, 0.86);
+        --soft-alpha: 0.26;
+      }
+    }
+
+    /* 층별 컬러: iOS 시스템 컬러 */
+    .floor-card,
+    .editor-section {
+      --tint-rgb: var(--tint-ui);
+    }
+
+    [data-floor="6.1F"] { --tint-rgb: 255 149 0; }
+    [data-floor="6.3F"] { --tint-rgb: 255 204 0; --soft-alpha: 0.24; }
+    [data-floor="7.1F"] { --tint-rgb: 52 199 89; }
+    [data-floor="7.2F"] { --tint-rgb: 0 122 255; }
+    [data-floor="7.3F"] { --tint-rgb: 175 82 222; }
+    [data-floor="8F"]  { --tint-rgb: 255 45 85; }
+
+    @media (prefers-color-scheme: dark) {
+      [data-floor="6.1F"] { --tint-rgb: 255 159 10; }
+      [data-floor="6.3F"] { --tint-rgb: 255 214 10; }
+      [data-floor="7.1F"] { --tint-rgb: 48 209 88; }
+      [data-floor="7.2F"] { --tint-rgb: 10 132 255; }
+      [data-floor="7.3F"] { --tint-rgb: 191 90 242; }
+      [data-floor="8F"]  { --tint-rgb: 255 55 95; }
+    }
+
+    /* ── 기본 ───────────────────────────── */
     * {
       box-sizing: border-box;
     }
@@ -39,126 +108,133 @@
 
     body {
       margin: 0;
-      color: var(--text);
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
-        "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", sans-serif;
+      color: var(--label);
+      font-family: var(--font);
+      letter-spacing: -0.01em;
       background: var(--bg);
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
       overflow: hidden;
+    }
+
+    :focus-visible {
+      outline: 3px solid rgb(var(--tint-ui) / 0.5);
+      outline-offset: 2px;
     }
 
     .app {
       height: 100vh;
+      height: 100dvh;
       max-width: 1880px;
       margin: 0 auto;
-      padding: 20px 24px 24px;
+      padding: 24px 28px 28px;
       display: grid;
-      grid-template-rows: auto 1fr;
-      gap: 16px;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 20px;
+      background: var(--bg);
     }
 
-    /* ── 상단 바 ─────────────────────────── */
+    /* ── 상단: 큰 제목 + 도구 ──────────── */
+    .nav-compact {
+      display: none;
+    }
+
     .topbar {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px 24px;
       flex-wrap: wrap;
     }
 
-    .topbar-copy h1 {
+    .title-meta {
+      margin: 0 0 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--label-2);
+    }
+
+    .title-block h1 {
       margin: 0;
-      font-size: clamp(22px, 2.2vw, 30px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
+      font-size: clamp(30px, 2.4vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
     }
 
-    .topbar-copy p {
-      margin: 4px 0 0;
-      font-size: 14px;
-      color: var(--text-sub);
-      letter-spacing: -0.01em;
-    }
-
-    .topbar-actions {
+    .bar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .toolbar-button,
-    .menu-button {
+    .bar-button {
+      appearance: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border-radius: 14px;
+      gap: 7px;
+      height: 40px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--tint);
       font: inherit;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, opacity 0.15s ease;
     }
 
-    .toolbar-button {
-      border: 1px solid var(--card-border);
-      background: var(--card);
-      color: var(--chip-text);
-      box-shadow: var(--shadow);
+    .bar-button .icon {
+      flex: none;
+      width: 18px;
+      height: 18px;
     }
 
-    .toolbar-button:hover {
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-hover);
+    .bar-button > span {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .toolbar-button.danger {
-      color: var(--danger);
+    .bar-button.is-destructive {
+      color: var(--destructive);
     }
 
-    .toolbar-button:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      transform: none;
-      box-shadow: var(--shadow);
-    }
-
-    /* 안내 방송 토글 버튼 */
-    .toolbar-button.sound-on {
-      border-color: rgba(49, 130, 246, 0.35);
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .toolbar-button.needs-gesture {
-      border-color: rgba(49, 130, 246, 0.45);
-      color: var(--accent);
-      animation: pulse-ring 1.6s ease infinite;
-    }
-
-    @keyframes pulse-ring {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(49, 130, 246, 0.25); }
-      50% { box-shadow: 0 0 0 6px rgba(49, 130, 246, 0.08); }
-    }
-
-    .menu-button {
-      border: none;
-      background: var(--accent);
+    .bar-button.is-primary {
+      background: var(--tint);
       color: #ffffff;
-      box-shadow: 0 6px 16px rgba(49, 130, 246, 0.28);
     }
 
-    .menu-button:hover {
-      transform: translateY(-1px);
-      background: #2b74e0;
+    @media (hover: hover) {
+      .bar-button:hover:not(:disabled) {
+        background: var(--fill-strong);
+      }
+
+      .bar-button.is-primary:hover {
+        background: var(--tint-hover);
+      }
     }
 
-    .menu-button svg {
-      flex-shrink: 0;
+    .bar-button:active:not(:disabled) {
+      opacity: 0.55;
+    }
+
+    .bar-button:disabled {
+      color: var(--label-3);
+      cursor: default;
+    }
+
+    .bottom-toolbar {
+      display: none;
     }
 
     /* ── 보드 ───────────────────────────── */
@@ -166,7 +242,6 @@
       min-height: 0;
       display: flex;
       justify-content: center;
-      overflow: hidden;
     }
 
     .board {
@@ -176,118 +251,126 @@
       display: grid;
       grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
       grid-auto-rows: minmax(0, 1fr);
-      gap: 14px;
+      gap: 16px;
     }
 
     .board[data-columns="1"] { max-width: 1000px; }
     .board[data-columns="2"] { max-width: 1600px; }
 
     .board.is-empty {
-      max-width: 720px;
+      max-width: 560px;
       grid-template-columns: minmax(0, 1fr);
     }
 
+    /* 보드가 비었을 때 (ContentUnavailableView 형태) */
     .board-empty-state {
-      display: grid;
-      place-items: center;
-      padding: 40px;
-      border-radius: 20px;
-      background: var(--card);
-      border: 1.5px dashed var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 48px 24px;
       text-align: center;
     }
 
+    .board-empty-state .icon-large {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 10px;
+      color: var(--label-3);
+    }
+
     .board-empty-state strong {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 20px;
-      letter-spacing: -0.03em;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
     .board-empty-state p {
       margin: 0;
-      font-size: 14px;
-      line-height: 1.65;
-      color: var(--text-sub);
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--label-2);
+    }
+
+    .link-button {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 10px;
+      background: none;
+      color: var(--tint);
+      font: inherit;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .link-button:active {
+      opacity: 0.4;
     }
 
     /* ── 층 카드 ────────────────────────── */
     .floor-card {
-      --floor-accent: #3182f6;
-      --floor-soft: #e8f3ff;
       min-width: 0;
       min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       padding: 18px;
-      border-radius: 20px;
-      border: 1px solid var(--card-border);
-      background: var(--card);
-      box-shadow: var(--shadow);
-      animation: card-enter 0.3s ease both;
-    }
-
-    .floor-card[data-floor="6.1F"] { --floor-accent: #f28100; --floor-soft: #fff1e0; }
-    .floor-card[data-floor="6.3F"] { --floor-accent: #d6a500; --floor-soft: #fff8dd; }
-    .floor-card[data-floor="7.1F"] { --floor-accent: #00a661; --floor-soft: #e6f6ef; }
-    .floor-card[data-floor="7.2F"] { --floor-accent: #3182f6; --floor-soft: #e8f3ff; }
-    .floor-card[data-floor="7.3F"] { --floor-accent: #7d5ef7; --floor-soft: #f1ecff; }
-    .floor-card[data-floor="8F"]  { --floor-accent: #f04e8a; --floor-soft: #ffecf2; }
-
-    .floor-card:nth-child(2) { animation-delay: 40ms; }
-    .floor-card:nth-child(3) { animation-delay: 80ms; }
-    .floor-card:nth-child(4) { animation-delay: 120ms; }
-    .floor-card:nth-child(5) { animation-delay: 160ms; }
-    .floor-card:nth-child(6) { animation-delay: 200ms; }
-
-    @keyframes card-enter {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      border-radius: 22px;
+      background: var(--surface);
     }
 
     .floor-head {
       flex: none;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
-    }
-
-    .floor-label {
-      display: flex;
-      align-items: center;
-      gap: 9px;
       min-width: 0;
     }
 
-    .floor-label .dot {
+    /* 설정 앱 아이콘처럼 색 사각형 + 흰 글리프 */
+    .floor-symbol {
       flex: none;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--floor-accent);
+      display: grid;
+      place-items: center;
+      width: clamp(30px, 2.1vw, 38px);
+      aspect-ratio: 1;
+      border-radius: 27%;
+      background: rgb(var(--tint-rgb));
+      color: #ffffff;
     }
 
-    .floor-label h2 {
+    .floor-symbol svg {
+      width: 60%;
+      height: 60%;
+    }
+
+    .floor-head h2 {
       margin: 0;
-      font-size: clamp(20px, 1.6vw, 28px);
-      line-height: 1;
-      letter-spacing: -0.04em;
-      font-weight: 800;
+      font-size: clamp(22px, 1.7vw, 32px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
       white-space: nowrap;
     }
 
     .count-badge {
-      flex-shrink: 0;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--floor-soft);
-      color: var(--floor-accent);
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      margin-left: auto;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+      color: var(--label-2);
+      font-family: var(--font-rounded);
+      font-size: 15px;
+      font-weight: 600;
       white-space: nowrap;
+    }
+
+    .count-number {
+      color: var(--label);
+      font-size: clamp(20px, 1.5vw, 28px);
+      font-weight: 700;
     }
 
     .floor-body {
@@ -313,11 +396,11 @@
       justify-content: center;
       min-width: 0;
       padding: 0 8px;
-      border-radius: 999px;
-      background: var(--floor-soft);
-      color: #2b3440;
-      font-weight: 700;
-      letter-spacing: -0.04em;
+      border-radius: clamp(10px, calc(var(--badge-h) * 0.28), 20px);
+      background: rgb(var(--tint-rgb) / var(--soft-alpha));
+      color: var(--label);
+      font-weight: 640;
+      letter-spacing: -0.03em;
       line-height: 1;
       text-align: center;
       white-space: nowrap;
@@ -326,308 +409,417 @@
 
     .empty-state {
       height: 100%;
-      min-height: 160px;
+      min-height: 132px;
       display: grid;
       place-items: center;
       padding: 20px;
       border-radius: 16px;
-      border: 1.5px dashed var(--card-border);
-      background: var(--bg);
+      background: var(--fill-quiet);
       text-align: center;
     }
 
     .empty-state strong {
       display: block;
-      margin-bottom: 6px;
-      font-size: 16px;
-      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+      font-size: 17px;
+      font-weight: 600;
     }
 
     .empty-state span {
-      color: var(--text-faint);
-      font-size: 13px;
-      line-height: 1.6;
+      color: var(--label-2);
+      font-size: 15px;
+      line-height: 1.45;
     }
 
-    /* ── 설정 드로어 ────────────────────── */
-    .drawer-backdrop {
+    /* ── 설정 시트 ──────────────────────── */
+    .sheet {
       position: fixed;
       inset: 0;
-      z-index: 20;
-      background: rgba(25, 31, 40, 0.35);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .drawer-backdrop.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      z-index: 21;
-      width: min(540px, 94vw);
+      width: 100%;
       height: 100%;
-      display: grid;
-      grid-template-rows: auto 1fr;
-      background: var(--card);
-      border-left: 1px solid var(--card-border);
-      box-shadow: -20px 0 48px rgba(25, 31, 40, 0.14);
-      transform: translateX(100%);
-      transition: transform 0.24s ease;
-    }
-
-    .drawer.is-open {
-      transform: translateX(0);
-    }
-
-    #editorForm {
-      min-height: 0;
-      display: grid;
-      grid-template-rows: minmax(0, 1fr) auto;
-      overflow: hidden;
-    }
-
-    .drawer-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 24px 24px 18px;
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .drawer-header h2 {
+      max-width: none;
+      max-height: none;
       margin: 0;
-      font-size: 22px;
-      line-height: 1.2;
-      letter-spacing: -0.03em;
-      font-weight: 800;
+      padding: 0;
+      border: 0;
+      color: var(--label);
+      background: rgb(0 0 0 / 0);
+      overflow: clip;
+      transition: background-color 0.4s ease;
     }
 
-    .drawer-header p {
-      margin: 8px 0 0;
-      color: var(--text-sub);
-      font-size: 13.5px;
-      line-height: 1.6;
-    }
-
-    .icon-button {
-      display: inline-flex;
+    .sheet[open] {
+      display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .sheet::backdrop {
+      background: transparent;
+    }
+
+    .sheet.is-open {
+      background: rgb(0 0 0 / 0.35);
+    }
+
+    .sheet-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: min(600px, calc(100% - 48px));
+      height: min(880px, calc(100% - 64px));
+      border-radius: 16px;
+      background: var(--sheet-bg);
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgb(0 0 0 / 0.22);
+      transform: translateY(100vh);
+      transition: transform 0.5s var(--ease-sheet);
+    }
+
+    .sheet.is-open .sheet-panel {
+      transform: none;
+    }
+
+    .sheet-panel.is-dragging {
+      transition: none;
+    }
+
+    .sheet-handle {
       flex: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: none;
-      background: var(--chip-bg);
-      color: var(--chip-text);
+      border-bottom: 0.5px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .sheet-handle.has-divider {
+      border-bottom-color: var(--separator);
+    }
+
+    .sheet-grabber {
+      display: none;
+    }
+
+    .sheet-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      min-height: 56px;
+      padding: 0 10px;
+    }
+
+    .sheet-nav h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+
+    .nav-text-button {
+      justify-self: start;
+      min-height: 44px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 10px;
+      background: none;
+      color: var(--tint);
+      font: inherit;
+      font-size: 17px;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
 
-    .icon-button:hover {
-      background: var(--card-border);
+    .nav-text-button.is-bold {
+      justify-self: end;
+      font-weight: 600;
     }
 
-    .drawer-body {
+    .nav-text-button:active {
+      opacity: 0.4;
+    }
+
+    .sheet-body {
+      flex: 1;
       min-height: 0;
-      overflow: auto;
-      scrollbar-gutter: stable;
-      padding: 16px 24px 10px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 4px 20px 32px;
     }
 
-    .drawer-body::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    .drawer-body::-webkit-scrollbar-thumb {
-      border-radius: 999px;
-      background: rgba(107, 118, 132, 0.25);
+    .sheet-intro {
+      margin: 4px 16px 24px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--label-2);
     }
 
     .editor-grid {
       display: grid;
-      gap: 12px;
+      gap: 28px;
     }
 
-    .editor-card {
-      display: grid;
-      gap: 12px;
-      padding: 16px;
-      border-radius: 16px;
-      background: var(--bg);
-      border: 1px solid var(--card-border);
-      transition: opacity 0.15s ease;
-    }
-
-    .editor-card[data-active="false"] {
-      opacity: 0.55;
-    }
-
-    .editor-card-header {
+    .section-header {
       display: flex;
       align-items: center;
+      gap: 10px;
+      padding: 0 4px 10px;
+      transition: opacity 0.2s ease;
+    }
+
+    .section-header .floor-symbol {
+      width: 28px;
+    }
+
+    .section-header h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-count {
+      margin-left: auto;
+      font-family: var(--font-rounded);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--label-2);
+    }
+
+    .group {
+      border-radius: 12px;
+      background: var(--sheet-cell);
+      overflow: hidden;
+    }
+
+    .cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      font-size: 17px;
+    }
+
+    .cell + .cell::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 0;
+      height: 0.5px;
+      background: var(--separator);
+    }
+
+    .cell-switch {
       justify-content: space-between;
       gap: 12px;
-    }
-
-    .editor-title strong {
-      display: block;
-      font-size: 19px;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      font-weight: 800;
-    }
-
-    .editor-helper {
-      margin: 0;
-      color: var(--text-faint);
-      font-size: 12.5px;
-      line-height: 1.5;
-    }
-
-    .toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      min-height: 50px;
       cursor: pointer;
       user-select: none;
     }
 
+    .cell-textarea {
+      padding: 10px 16px;
+      border-radius: 0 0 12px 12px;
+      transition: opacity 0.2s ease;
+    }
+
+    .cell-textarea:focus-within {
+      box-shadow: inset 0 0 0 2px rgb(var(--tint-ui) / 0.5);
+    }
+
+    .cell-textarea textarea {
+      display: block;
+      width: 100%;
+      min-height: 108px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--label);
+      font: inherit;
+      font-size: 17px;
+      line-height: 1.45;
+      resize: vertical;
+      outline: none;
+      field-sizing: content;
+    }
+
+    .cell-textarea textarea::placeholder {
+      color: var(--label-3);
+    }
+
+    .editor-section[data-active="false"] .section-header,
+    .editor-section[data-active="false"] .cell-textarea {
+      opacity: 0.45;
+    }
+
+    .section-footer {
+      margin: 8px 16px 0;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--label-2);
+    }
+
+    .section-footer:empty {
+      display: none;
+    }
+
+    .save-status {
+      margin: 28px 16px 0;
+      font-size: 13px;
+      line-height: 1.4;
+      text-align: center;
+      color: var(--label-2);
+    }
+
+    /* iOS 스위치 */
+    .toggle {
+      position: relative;
+      flex: none;
+      display: inline-flex;
+    }
+
     .toggle input {
       position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
       opacity: 0;
-      pointer-events: none;
+      cursor: pointer;
     }
 
     .toggle-track {
       position: relative;
-      width: 46px;
-      height: 27px;
+      width: 51px;
+      height: 31px;
       border-radius: 999px;
-      background: #d1d6db;
-      transition: background 0.15s ease;
+      background: var(--switch-off);
+      transition: background-color 0.25s ease;
     }
 
     .toggle-track::before {
       content: "";
       position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 21px;
-      height: 21px;
-      border-radius: 999px;
+      top: 2px;
+      left: 2px;
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 2px 6px rgba(25, 31, 40, 0.2);
-      transition: transform 0.15s ease;
+      box-shadow: 0 3px 8px rgb(0 0 0 / 0.15), 0 3px 1px rgb(0 0 0 / 0.06);
+      transition: transform 0.25s var(--ease-sheet);
     }
 
     .toggle input:checked + .toggle-track {
-      background: var(--accent);
+      background: var(--switch-on);
     }
 
     .toggle input:checked + .toggle-track::before {
-      transform: translateX(19px);
+      transform: translateX(20px);
     }
 
-    .toggle-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-sub);
+    .toggle input:focus-visible + .toggle-track {
+      outline: 3px solid rgb(var(--tint-ui) / 0.5);
+      outline-offset: 2px;
     }
 
-    .editor-card textarea {
-      width: 100%;
-      min-height: 104px;
-      resize: vertical;
-      border: 1.5px solid transparent;
-      border-radius: 14px;
-      background: var(--card);
-      padding: 13px 14px;
-      color: var(--text);
-      font: inherit;
-      font-size: 15px;
-      line-height: 1.6;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    .editor-card textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .editor-card textarea::placeholder {
-      color: var(--text-faint);
-    }
-
-    .drawer-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 16px 24px 22px;
-      border-top: 1px solid var(--card-border);
-      background: var(--card);
-    }
-
-    .save-status {
-      margin: 0;
-      color: var(--text-faint);
-      font-size: 12.5px;
-      line-height: 1.5;
-    }
-
-    .footer-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .secondary-button,
-    .primary-button {
+    /* ── 확인 알림 (iOS Alert) ─────────── */
+    .alert {
+      width: 270px;
+      max-width: calc(100% - 48px);
+      margin: auto;
+      padding: 0;
       border: 0;
+      background: transparent;
+      color: var(--label);
+      overflow: visible;
+    }
+
+    .alert::backdrop {
+      background: rgb(0 0 0 / 0.35);
+      animation: fade-in 0.2s ease;
+    }
+
+    .alert-panel {
+      margin: 0;
       border-radius: 14px;
-      padding: 12px 18px;
+      background: var(--alert-bg);
+      -webkit-backdrop-filter: blur(30px) saturate(180%);
+      backdrop-filter: blur(30px) saturate(180%);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .alert[open] .alert-panel {
+      animation: alert-in 0.24s var(--ease-sheet);
+    }
+
+    .alert-copy {
+      padding: 20px 16px 18px;
+    }
+
+    .alert-copy h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .alert-copy p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .alert-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 0.5px solid var(--separator);
+    }
+
+    .alert-actions button {
+      min-height: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--tint);
       font: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-size: 17px;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
     }
 
-    .secondary-button {
-      background: var(--chip-bg);
-      color: var(--chip-text);
+    .alert-actions button + button {
+      border-left: 0.5px solid var(--separator);
     }
 
-    .secondary-button:hover {
-      background: var(--card-border);
+    .alert-actions .is-cancel {
+      font-weight: 600;
     }
 
-    .primary-button {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(49, 130, 246, 0.28);
+    .alert-actions .is-destructive {
+      color: var(--destructive);
     }
 
-    .primary-button:hover {
-      transform: translateY(-1px);
-      background: #2b74e0;
+    .alert-actions button:active {
+      background: var(--fill);
     }
 
-    /* ── 반응형 ─────────────────────────── */
+    .alert-actions button:focus-visible {
+      outline-offset: -3px;
+    }
+
+    @keyframes alert-in {
+      from { opacity: 0; transform: scale(1.12); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+    }
+
+    /* ── 반응형: 태블릿 이하는 스크롤 ───── */
     @media (max-width: 1100px) {
       body {
-        overflow: auto;
+        overflow-y: auto;
       }
 
       .app {
@@ -636,13 +828,9 @@
         grid-template-rows: auto auto;
       }
 
-      .board-shell {
-        overflow: visible;
-      }
-
       .board {
         height: auto;
-        grid-template-columns: minmax(0, 1fr) !important;
+        grid-auto-rows: auto;
       }
 
       .floor-body {
@@ -654,98 +842,264 @@
       }
     }
 
-    @media (max-width: 600px) {
+    /* ── 반응형: 휴대폰 ─────────────────── */
+    @media (max-width: 700px) {
       .app {
+        --gutter: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+        display: block;
+        padding: 0 var(--gutter) calc(96px + env(safe-area-inset-bottom));
+      }
+
+      /* 스크롤하면 나타나는 작은 제목 바 */
+      .nav-compact {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: calc(44px + env(safe-area-inset-top));
+        margin: 0 calc(var(--gutter) * -1);
+        padding-top: env(safe-area-inset-top);
+        border-bottom: 0.5px solid transparent;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .nav-compact span {
+        font-size: 17px;
+        font-weight: 600;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .nav-compact.is-scrolled {
+        background: var(--chrome);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        backdrop-filter: saturate(180%) blur(20px);
+        border-bottom-color: var(--separator);
+      }
+
+      .nav-compact.is-scrolled span {
+        opacity: 1;
+      }
+
+      .topbar {
+        display: block;
+        padding: 0 0 18px;
+      }
+
+      .title-block h1 {
+        font-size: 32px;
+      }
+
+      .actions-slot {
+        display: none;
+      }
+
+      .board {
+        gap: 12px;
+      }
+
+      .floor-card {
+        gap: 12px;
         padding: 16px;
+        border-radius: 20px;
       }
 
-      .drawer {
-        width: 100%;
+      /* 하단 툴바 */
+      .bottom-toolbar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 10;
+        display: block;
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        background: var(--chrome);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        backdrop-filter: saturate(180%) blur(20px);
+        border-top: 0.5px solid var(--separator);
       }
 
-      .drawer-footer {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .footer-actions {
+      .bottom-toolbar .bar-actions {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+      }
+
+      .bottom-toolbar .bar-button {
+        flex-direction: column;
+        gap: 3px;
+        height: auto;
+        min-height: 50px;
+        padding: 4px 2px;
+        border-radius: 12px;
+        background: transparent;
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+
+      .bottom-toolbar .bar-button .icon {
+        width: 25px;
+        height: 25px;
+      }
+
+      .bottom-toolbar .bar-button.is-primary {
+        color: var(--tint);
+      }
+
+      .bottom-toolbar .bar-button:hover:not(:disabled) {
+        background: var(--fill-quiet);
+      }
+
+      /* 아래에서 올라오는 시트 */
+      .sheet[open] {
+        align-items: flex-end;
+      }
+
+      .sheet-panel {
+        width: 100%;
+        height: calc(100% - 12px - env(safe-area-inset-top));
+        border-radius: 14px 14px 0 0;
+        box-shadow: none;
+        transform: translateY(100%);
+      }
+
+      .sheet-handle {
+        touch-action: none;
+        cursor: grab;
+      }
+
+      .sheet-grabber {
+        display: block;
+        width: 36px;
+        height: 5px;
+        margin: 6px auto 0;
+        border-radius: 3px;
+        background: var(--label-3);
+      }
+
+      .sheet-nav {
+        min-height: 48px;
+        padding: 0 6px;
+      }
+
+      .sheet-body {
+        padding: 4px 16px calc(32px + env(safe-area-inset-bottom));
+      }
+
+      /* 시트가 열리면 뒤 화면이 작아지며 물러남 */
+      html.page-sheet-settling body {
+        overflow: hidden;
+        background: #000000;
+      }
+
+      html.page-sheet-settling .app {
+        clip-path: inset(var(--clip-top, 0px) 0 var(--clip-bottom, 0px) 0 round 0px);
+        transform-origin: 50% var(--clip-top, 0px);
+        transition: transform 0.5s var(--ease-sheet), clip-path 0.5s var(--ease-sheet);
+      }
+
+      html.page-sheet-open .app {
+        clip-path: inset(var(--clip-top, 0px) 0 var(--clip-bottom, 0px) 0 round 12px);
+        transform: translateY(calc(env(safe-area-inset-top) + 2px)) scale(0.93);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 <body>
-  <div class="app">
+  <div class="app" id="app">
+    <div class="nav-compact" id="navCompact" aria-hidden="true"><span>집품층 배정</span></div>
+
     <header class="topbar">
-      <div class="topbar-copy">
-        <h1>GWJ2 OB 집품층 배정</h1>
-        <p>층별 근무 인원을 한눈에 확인하세요. 명단은 보드 설정에서 입력합니다.</p>
+      <div class="title-block">
+        <p class="title-meta"><span id="todayLabel"></span><span id="totalLabel"></span></p>
+        <h1 id="pageTitle">GWJ2 OB 집품층 배정</h1>
       </div>
 
-      <div class="topbar-actions">
-        <button class="toolbar-button" id="soundToggleButton" type="button" aria-pressed="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M11 5 6.5 9H3v6h3.5L11 19V5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-            <path class="sound-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span id="soundToggleLabel">안내 방송 꺼짐</span>
-        </button>
-        <button class="toolbar-button" id="undoButton" type="button" disabled>되돌리기</button>
-        <button class="toolbar-button danger" id="clearAllButton" type="button">전체 비우기</button>
-        <button class="menu-button" id="openDrawerButton" type="button" aria-controls="editorDrawer" aria-expanded="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 7H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-            <path d="M4 12H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-            <path d="M4 17H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-          </svg>
-          보드 설정
-        </button>
+      <div class="actions-slot" id="headerActionsSlot">
+        <div class="bar-actions" id="barActions">
+          <button class="bar-button" id="undoButton" type="button" disabled>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 14 4 9l5-5"/>
+              <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+            </svg>
+            <span>되돌리기</span>
+          </button>
+          <button class="bar-button is-destructive" id="clearAllButton" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7h16"/>
+              <path d="M9 7V4.75c0-.41.34-.75.75-.75h4.5c.41 0 .75.34.75.75V7"/>
+              <path d="m6 7 .9 12.1A2 2 0 0 0 8.9 21h6.2a2 2 0 0 0 2-1.9L18 7"/>
+              <path d="M10 11v6M14 11v6"/>
+            </svg>
+            <span>전체 비우기</span>
+          </button>
+          <button class="bar-button is-primary" id="openDrawerButton" type="button" aria-haspopup="dialog" aria-controls="editorDrawer" aria-expanded="false">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/>
+              <circle cx="15" cy="6" r="2.25"/>
+              <circle cx="9" cy="12" r="2.25"/>
+              <circle cx="17" cy="18" r="2.25"/>
+            </svg>
+            <span>보드 설정</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <section class="board-shell">
-      <main class="board" id="board" aria-live="polite"></main>
-    </section>
+    <main class="board-shell">
+      <div class="board" id="board" aria-live="polite"></div>
+    </main>
   </div>
 
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="bottom-toolbar" id="bottomToolbar"></div>
 
-  <aside class="drawer" id="editorDrawer" aria-hidden="true">
-    <div class="drawer-header">
-      <div>
-        <h2>층 노출 및 인원 설정</h2>
-        <p>
-          스위치로 보드에 띄울 층을 고르고, 각 층 인원은 쉼표 또는 줄바꿈으로 입력하세요.
-          숨긴 층의 입력값은 그대로 유지됩니다.
-        </p>
-      </div>
-
-      <button class="icon-button" id="closeDrawerButton" type="button" aria-label="설정 패널 닫기">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-          <path d="M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-        </svg>
-      </button>
-    </div>
-
-    <form id="editorForm">
-      <div class="drawer-body">
-        <div class="editor-grid" id="editorGrid"></div>
-      </div>
-
-      <div class="drawer-footer">
-        <p class="save-status" id="saveStatus">변경 내용은 저장 버튼을 누르면 브라우저에 자동 저장됩니다.</p>
-
-        <div class="footer-actions">
-          <button class="secondary-button" id="closeOnlyButton" type="button">닫기</button>
-          <button class="primary-button" type="submit">보드에 적용하고 저장</button>
+  <dialog class="sheet" id="editorDrawer" aria-labelledby="sheetTitle">
+    <div class="sheet-panel" id="sheetPanel">
+      <div class="sheet-handle" id="sheetHandle">
+        <span class="sheet-grabber" aria-hidden="true"></span>
+        <div class="sheet-nav">
+          <button class="nav-text-button" id="closeDrawerButton" type="button">닫기</button>
+          <h2 id="sheetTitle">보드 설정</h2>
+          <button class="nav-text-button is-bold" type="submit" form="editorForm">저장</button>
         </div>
       </div>
-    </form>
-  </aside>
 
-  <audio id="ttsAudio" src="PickhumanTTS.wav" preload="auto"></audio>
+      <form class="sheet-body" id="editorForm">
+        <p class="sheet-intro">
+          켜 둔 층만 보드에 표시됩니다. 이름은 쉼표나 줄바꿈으로 구분하세요.
+          숨긴 층의 명단은 지워지지 않습니다.
+        </p>
+        <div class="editor-grid" id="editorGrid"></div>
+        <p class="save-status" id="saveStatus">저장하면 이 브라우저에 보관됩니다.</p>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="alert" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+    <form class="alert-panel" method="dialog">
+      <div class="alert-copy">
+        <h2 id="confirmTitle">모든 층의 명단을 비울까요?</h2>
+        <p id="confirmMessage">층 표시 설정은 그대로 두고 이름만 지웁니다. 되돌리기로 다시 불러올 수 있습니다.</p>
+      </div>
+      <div class="alert-actions">
+        <button class="is-cancel" type="submit" value="cancel" autofocus>취소</button>
+        <button class="is-destructive" type="submit" value="confirm">비우기</button>
+      </div>
+    </form>
+  </dialog>
 
   <script>
     const FLOOR_META = [
@@ -762,25 +1116,48 @@
     const LEGACY_STORAGE_KEYS = ["gwj2-ob-floor-sheet-v2"];
     const UNDO_STORAGE_KEY = "gwj2-ob-floor-sheet-v3-undo";
     const LEGACY_UNDO_STORAGE_KEYS = ["gwj2-ob-floor-sheet-v2-undo"];
-    const SOUND_STORAGE_KEY = "gwj2-ob-tts-enabled-v1";
 
     const NAMES_PER_ROW = 4;
-    const TTS_INTERVAL_MS = 40000;
 
+    /* 화면 구간: 1100px 이하는 스크롤, 700px 이하는 휴대폰 레이아웃 */
+    const SCROLL_QUERY = window.matchMedia("(max-width: 1100px)");
+    const COMPACT_QUERY = window.matchMedia("(max-width: 700px)");
+    const REDUCED_MOTION_QUERY = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const FLOOR_GLYPH = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3.5 3.5 8l8.5 4.5L20.5 8 12 3.5Z"/>
+        <path d="m3.5 12.25 8.5 4.5 8.5-4.5"/>
+        <path d="m3.5 16.5 8.5 4.5 8.5-4.5"/>
+      </svg>`;
+
+    const root = document.documentElement;
+    const app = document.getElementById("app");
     const board = document.getElementById("board");
+    const navCompact = document.getElementById("navCompact");
+    const pageTitle = document.getElementById("pageTitle");
+    const todayLabel = document.getElementById("todayLabel");
+    const totalLabel = document.getElementById("totalLabel");
+    const headerActionsSlot = document.getElementById("headerActionsSlot");
+    const bottomToolbar = document.getElementById("bottomToolbar");
+    const barActions = document.getElementById("barActions");
     const drawer = document.getElementById("editorDrawer");
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const sheetPanel = document.getElementById("sheetPanel");
+    const sheetHandle = document.getElementById("sheetHandle");
     const openDrawerButton = document.getElementById("openDrawerButton");
     const undoButton = document.getElementById("undoButton");
     const clearAllButton = document.getElementById("clearAllButton");
     const closeDrawerButton = document.getElementById("closeDrawerButton");
-    const closeOnlyButton = document.getElementById("closeOnlyButton");
     const editorForm = document.getElementById("editorForm");
     const editorGrid = document.getElementById("editorGrid");
     const saveStatus = document.getElementById("saveStatus");
-    const soundToggleButton = document.getElementById("soundToggleButton");
-    const soundToggleLabel = document.getElementById("soundToggleLabel");
-    const ttsAudio = document.getElementById("ttsAudio");
+    const confirmDialog = document.getElementById("confirmDialog");
+
+    const DEFAULT_SAVE_STATUS = "저장하면 이 브라우저에 보관됩니다.";
+
+    function motionDuration(ms) {
+      return REDUCED_MOTION_QUERY.matches ? 0 : ms;
+    }
 
     function createFloorState(active = true, names = []) {
       return {
@@ -875,13 +1252,13 @@
 
     function formatSavedAt(value) {
       if (!value) {
-        return "변경 내용은 저장 버튼을 누르면 브라우저에 자동 저장됩니다.";
+        return DEFAULT_SAVE_STATUS;
       }
 
       try {
         return `마지막 저장: ${new Date(value).toLocaleString("ko-KR")}`;
       } catch (error) {
-        return "변경 내용은 저장 버튼을 누르면 브라우저에 자동 저장됩니다.";
+        return DEFAULT_SAVE_STATUS;
       }
     }
 
@@ -956,20 +1333,45 @@
       return document.querySelector(`[data-floor-helper="${floor}"]`);
     }
 
+    function getFloorCount(floor) {
+      return document.querySelector(`[data-floor-count="${floor}"]`);
+    }
+
     function getActiveFloors(sourceState = state) {
       return FLOORS.filter((floor) => sourceState.floors[floor]?.active);
     }
 
+    /* ── 상단 날짜·인원 ───────────────────── */
+    function renderToday() {
+      todayLabel.textContent = new Date().toLocaleDateString("ko-KR", {
+        month: "long",
+        day: "numeric",
+        weekday: "long"
+      });
+    }
+
+    function renderTotal(activeFloors) {
+      const total = activeFloors.reduce(
+        (sum, floor) => sum + (state.floors[floor]?.names.length || 0),
+        0
+      );
+      totalLabel.textContent = total > 0 ? `근무 인원 ${total}명` : "등록된 인원 없음";
+    }
+
     /* ── 층 카드 열 개수 계산 ─────────────────
-       화면이 넉넉하면 활성 층을 한 줄로, 폭이 부족하면
+       휴대폰은 1열, 태블릿은 최대 2열.
+       큰 화면이 넉넉하면 활성 층을 한 줄로, 폭이 부족하면
        두 줄로 나눠 카드 폭(=이름 글자 크기)을 확보한다. */
     function computeColumns(activeCount) {
-      if (activeCount <= 1) {
+      if (activeCount <= 1 || COMPACT_QUERY.matches) {
         return 1;
       }
 
-      const width = window.innerWidth;
-      if (width > 1100 && width < 2000 && activeCount > 3) {
+      if (SCROLL_QUERY.matches) {
+        return Math.min(activeCount, 2);
+      }
+
+      if (window.innerWidth < 2000 && activeCount > 3) {
         return Math.ceil(activeCount / 2);
       }
 
@@ -994,7 +1396,7 @@
        크기로 보이고, 가장 인원이 많은 층과 가장 긴
        이름을 기준으로 전원이 화면에 들어오게 한다. */
     function fitNameClouds() {
-      const isNarrow = window.matchMedia("(max-width: 1100px)").matches;
+      const isNarrow = SCROLL_QUERY.matches;
       const gap = 8;
 
       const clouds = [];
@@ -1051,15 +1453,20 @@
       const columns = computeColumns(Math.max(activeFloors.length, 1));
       board.style.setProperty("--columns", String(columns));
       board.dataset.columns = String(columns);
+      renderTotal(activeFloors);
 
       if (activeFloors.length === 0) {
         board.classList.add("is-empty");
         board.innerHTML = `
           <section class="board-empty-state">
-            <div>
-              <strong>표시할 층이 아직 없습니다</strong>
-              <p>오른쪽 상단의 보드 설정에서 1개 이상의 층을 활성화하면<br>선택한 층만 가운데 정렬로 표시됩니다.</p>
-            </div>
+            <svg class="icon-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3.5 3.5 8l8.5 4.5L20.5 8 12 3.5Z"/>
+              <path d="m3.5 12.25 8.5 4.5 8.5-4.5"/>
+              <path d="m3.5 16.5 8.5 4.5 8.5-4.5"/>
+            </svg>
+            <strong>표시할 층이 없습니다</strong>
+            <p>보드 설정에서 보여줄 층을 켜세요.</p>
+            <button class="link-button" type="button" data-open-settings>보드 설정 열기</button>
           </section>
         `;
         return;
@@ -1075,16 +1482,11 @@
 
         const header = document.createElement("div");
         header.className = "floor-head";
-
-        const label = document.createElement("div");
-        label.className = "floor-label";
-        label.innerHTML = `<span class="dot" aria-hidden="true"></span><h2>${floor}</h2>`;
-
-        const count = document.createElement("span");
-        count.className = "count-badge";
-        count.textContent = `${names.length}명`;
-
-        header.append(label, count);
+        header.innerHTML = `
+          <span class="floor-symbol">${FLOOR_GLYPH}</span>
+          <h2>${floor}</h2>
+          <span class="count-badge"><span class="count-number">${names.length}</span>명</span>
+        `;
 
         const body = document.createElement("div");
         body.className = "floor-body";
@@ -1094,7 +1496,7 @@
             <div class="empty-state">
               <div>
                 <strong>등록된 인원이 없습니다</strong>
-                <span>보드 설정에서 이 층의 이름을 입력하면<br>즉시 화면에 반영됩니다.</span>
+                <span>보드 설정에서 이 층 명단을 입력하세요.</span>
               </div>
             </div>
           `;
@@ -1119,6 +1521,13 @@
       requestAnimationFrame(fitNameClouds);
     }
 
+    function updateEditorCount(floor, count) {
+      const element = getFloorCount(floor);
+      if (element) {
+        element.textContent = `${count}명`;
+      }
+    }
+
     function updateEditorCardAppearance(floor, active) {
       const card = getFloorCard(floor);
       const helper = getFloorHelper(floor);
@@ -1129,8 +1538,8 @@
 
       if (helper) {
         helper.textContent = active
-          ? "보드에 표시 중입니다. 쉼표 또는 줄바꿈으로 이름을 입력하세요."
-          : "보드에서는 숨겨지지만 입력한 이름은 그대로 유지됩니다.";
+          ? ""
+          : "보드에서 숨긴 층입니다. 명단은 그대로 남아 있습니다.";
       }
     }
 
@@ -1148,6 +1557,7 @@
           toggle.checked = floorState.active;
         }
 
+        updateEditorCount(floor, floorState.names.length);
         updateEditorCardAppearance(floor, floorState.active);
       });
 
@@ -1197,155 +1607,171 @@
         saveUndoState(null);
       }
 
-      if (closePanel && drawer.classList.contains("is-open")) {
+      if (closePanel && drawer.open) {
         closeDrawer();
       }
     }
 
+    /* ── 휴대폰: 시트가 열리면 뒤 화면이 물러남 ── */
+    let pageSheetTimer = null;
+
+    function pushPageBack() {
+      if (!COMPACT_QUERY.matches) {
+        return;
+      }
+
+      window.clearTimeout(pageSheetTimer);
+      const top = window.scrollY;
+      const bottom = Math.max(0, app.offsetHeight - top - window.innerHeight);
+      // 축소된 화면 때문에 문서 높이가 줄어 스크롤 위치가 튀지 않도록 고정
+      document.body.style.minHeight = `${root.scrollHeight}px`;
+      app.style.setProperty("--clip-top", `${top}px`);
+      app.style.setProperty("--clip-bottom", `${bottom}px`);
+      root.classList.add("page-sheet-settling");
+      void app.offsetWidth;
+      root.classList.add("page-sheet-open");
+    }
+
+    function bringPageForward() {
+      if (!root.classList.contains("page-sheet-settling")) {
+        return;
+      }
+
+      root.classList.remove("page-sheet-open");
+      window.clearTimeout(pageSheetTimer);
+      pageSheetTimer = window.setTimeout(resetPageSheet, motionDuration(520));
+    }
+
+    function resetPageSheet() {
+      window.clearTimeout(pageSheetTimer);
+      root.classList.remove("page-sheet-open", "page-sheet-settling");
+      document.body.style.minHeight = "";
+    }
+
+    /* ── 설정 시트 열기·닫기 ──────────────── */
+    let drawerCloseTimer = null;
+    let drawerClosing = false;
+
     function openDrawer() {
-      drawer.classList.add("is-open");
-      drawerBackdrop.classList.add("is-open");
-      drawer.setAttribute("aria-hidden", "false");
+      if (drawer.open) {
+        return;
+      }
+
+      window.clearTimeout(drawerCloseTimer);
+      drawerClosing = false;
+      syncFormWithState();
+
+      drawer.showModal();
       openDrawerButton.setAttribute("aria-expanded", "true");
+      editorForm.scrollTop = 0;
+      sheetHandle.classList.remove("has-divider");
+      sheetPanel.style.transform = "";
 
-      const firstActiveFloor = getActiveFloors()[0] || FLOORS[0];
-      const firstField = getFloorInput(firstActiveFloor) || getFloorInput(FLOORS[0]);
+      pushPageBack();
+      void sheetPanel.offsetWidth;
+      drawer.classList.add("is-open");
 
-      if (firstField) {
-        window.setTimeout(() => firstField.focus(), 120);
+      // 키보드가 있는 큰 화면에서는 첫 입력칸으로 바로 이동
+      if (!COMPACT_QUERY.matches) {
+        const firstActiveFloor = getActiveFloors()[0] || FLOORS[0];
+        const firstField = getFloorInput(firstActiveFloor) || getFloorInput(FLOORS[0]);
+        const section = firstField?.closest(".editor-section");
+
+        // 첫 활성 층이 화면 아래에 가려져 있을 때만 그 위치로 스크롤
+        if (section) {
+          const offset = section.getBoundingClientRect().top - editorForm.getBoundingClientRect().top;
+          if (offset + section.offsetHeight > editorForm.clientHeight) {
+            editorForm.scrollTop += offset - 12;
+          }
+        }
+
+        if (firstField) {
+          window.setTimeout(() => firstField.focus({ preventScroll: true }), 80);
+        }
       }
     }
 
     function closeDrawer() {
+      if (!drawer.open || drawerClosing) {
+        return;
+      }
+
+      drawerClosing = true;
       drawer.classList.remove("is-open");
-      drawerBackdrop.classList.remove("is-open");
-      drawer.setAttribute("aria-hidden", "true");
-      openDrawerButton.setAttribute("aria-expanded", "false");
-      openDrawerButton.focus();
+      sheetPanel.classList.remove("is-dragging");
+      sheetPanel.style.transform = "";
+      bringPageForward();
+      drawerCloseTimer = window.setTimeout(() => drawer.close(), motionDuration(420));
     }
 
     function renderEditorGrid() {
       editorGrid.innerHTML = FLOOR_META.map((floor) => `
-        <section class="editor-card" data-floor-card="${floor.id}" data-active="true">
-          <div class="editor-card-header">
-            <div class="editor-title">
-              <strong>${floor.label}</strong>
-            </div>
-
-            <label class="toggle">
-              <input type="checkbox" data-floor-active="${floor.id}">
-              <span class="toggle-track" aria-hidden="true"></span>
-              <span class="toggle-label">보드 표시</span>
-            </label>
+        <section class="editor-section" data-floor="${floor.id}" data-floor-card="${floor.id}" data-active="true">
+          <div class="section-header">
+            <span class="floor-symbol" aria-hidden="true">${FLOOR_GLYPH}</span>
+            <h3>${floor.label}</h3>
+            <span class="section-count" data-floor-count="${floor.id}">0명</span>
           </div>
 
-          <p class="editor-helper" data-floor-helper="${floor.id}">
-            보드에 표시 중입니다. 쉼표 또는 줄바꿈으로 이름을 입력하세요.
-          </p>
+          <div class="group">
+            <label class="cell cell-switch">
+              <span>보드에 표시</span>
+              <span class="toggle">
+                <input type="checkbox" role="switch" data-floor-active="${floor.id}" aria-label="${floor.label} 보드에 표시">
+                <span class="toggle-track" aria-hidden="true"></span>
+              </span>
+            </label>
 
-          <textarea
-            data-floor-input="${floor.id}"
-            spellcheck="false"
-            placeholder="예시&#10;김김김, 나나나, 다다다&#10;&#10;또는&#10;김김김&#10;나나나&#10;다다다"
-          ></textarea>
+            <div class="cell cell-textarea">
+              <textarea
+                data-floor-input="${floor.id}"
+                aria-label="${floor.label} 명단"
+                spellcheck="false"
+                rows="4"
+                placeholder="예) 김하늘, 이도윤, 박서준"
+              ></textarea>
+            </div>
+          </div>
+
+          <p class="section-footer" data-floor-helper="${floor.id}"></p>
         </section>
       `).join("");
     }
 
-    /* ── 안내 방송 (20초마다 자동 재생) ────── */
-    let ttsTimer = null;
-    let soundEnabled = false;
-
-    try {
-      soundEnabled = localStorage.getItem(SOUND_STORAGE_KEY) !== "off";
-    } catch (error) {
-      soundEnabled = true;
+    /* ── 확인 알림 ──────────────────────── */
+    function askToClearAll() {
+      return new Promise((resolve) => {
+        confirmDialog.returnValue = "";
+        confirmDialog.addEventListener(
+          "close",
+          () => resolve(confirmDialog.returnValue === "confirm"),
+          { once: true }
+        );
+        confirmDialog.showModal();
+      });
     }
 
-    function updateSoundButton(needsGesture = false) {
-      soundToggleButton.classList.toggle("sound-on", soundEnabled && !needsGesture);
-      soundToggleButton.classList.toggle("needs-gesture", needsGesture);
-      soundToggleButton.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
-
-      if (needsGesture) {
-        soundToggleLabel.textContent = "소리 켜기 (클릭)";
-      } else {
-        soundToggleLabel.textContent = soundEnabled ? "안내 방송 켜짐" : "안내 방송 꺼짐";
+    /* ── 도구 위치: 휴대폰은 하단 툴바, 그 외는 상단 ── */
+    function placeActions() {
+      const host = COMPACT_QUERY.matches ? bottomToolbar : headerActionsSlot;
+      if (barActions.parentElement !== host) {
+        host.appendChild(barActions);
       }
     }
-
-    function playTts() {
-      ttsAudio.currentTime = 0;
-      return ttsAudio.play();
-    }
-
-    function startTtsLoop({ playNow = true } = {}) {
-      stopTtsLoop();
-
-      const kickoff = playNow ? playTts() : Promise.resolve();
-
-      Promise.resolve(kickoff)
-        .then(() => {
-          updateSoundButton(false);
-          ttsTimer = window.setInterval(() => {
-            playTts().catch(() => {
-              // 재생이 막히면 루프를 멈추고 클릭 유도 상태로 전환
-              stopTtsLoop();
-              updateSoundButton(true);
-            });
-          }, TTS_INTERVAL_MS);
-        })
-        .catch(() => {
-          // 브라우저 자동 재생 차단: 사용자 클릭이 필요함
-          updateSoundButton(true);
-        });
-    }
-
-    function stopTtsLoop() {
-      if (ttsTimer !== null) {
-        window.clearInterval(ttsTimer);
-        ttsTimer = null;
-      }
-
-      ttsAudio.pause();
-    }
-
-    function setSoundEnabled(next) {
-      soundEnabled = next;
-
-      try {
-        localStorage.setItem(SOUND_STORAGE_KEY, next ? "on" : "off");
-      } catch (error) {
-        // 저장 실패는 무시
-      }
-
-      if (next) {
-        startTtsLoop({ playNow: true });
-      } else {
-        stopTtsLoop();
-        updateSoundButton(false);
-      }
-    }
-
-    soundToggleButton.addEventListener("click", () => {
-      if (soundEnabled && soundToggleButton.classList.contains("needs-gesture")) {
-        // 이미 켜짐 상태인데 자동 재생이 막혀 있던 경우: 이 클릭으로 재생 시작
-        startTtsLoop({ playNow: true });
-        return;
-      }
-
-      setSoundEnabled(!soundEnabled);
-    });
 
     /* ── 초기화 및 이벤트 ──────────────────── */
     renderEditorGrid();
+    placeActions();
 
     let state = loadState();
     let undoState = loadUndoState();
 
-    openDrawerButton.addEventListener("click", () => {
-      syncFormWithState();
-      openDrawer();
+    openDrawerButton.addEventListener("click", openDrawer);
+
+    board.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("[data-open-settings]")) {
+        openDrawer();
+      }
     });
 
     undoButton.addEventListener("click", () => {
@@ -1358,13 +1784,13 @@
       applyState(restored, { clearUndo: true });
     });
 
-    clearAllButton.addEventListener("click", () => {
+    clearAllButton.addEventListener("click", async () => {
       const hasAnyNames = FLOORS.some((floor) => (state.floors[floor]?.names || []).length > 0);
       if (!hasAnyNames) {
         return;
       }
 
-      const confirmed = window.confirm("모든 층의 이름을 비울까요? 층 활성화 상태는 그대로 유지됩니다.");
+      const confirmed = await askToClearAll();
       if (!confirmed) {
         return;
       }
@@ -1374,8 +1800,94 @@
     });
 
     closeDrawerButton.addEventListener("click", closeDrawer);
-    closeOnlyButton.addEventListener("click", closeDrawer);
-    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    // 바깥(어두운 영역)을 눌렀다 뗐을 때만 닫기
+    let pressedOnBackdrop = false;
+    drawer.addEventListener("pointerdown", (event) => {
+      pressedOnBackdrop = event.target === drawer;
+    });
+    drawer.addEventListener("click", (event) => {
+      if (pressedOnBackdrop && event.target === drawer) {
+        closeDrawer();
+      }
+      pressedOnBackdrop = false;
+    });
+
+    // Esc: 애니메이션과 함께 닫기
+    drawer.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeDrawer();
+    });
+
+    drawer.addEventListener("close", () => {
+      window.clearTimeout(drawerCloseTimer);
+      drawerClosing = false;
+      drawer.classList.remove("is-open");
+      sheetPanel.classList.remove("is-dragging");
+      sheetPanel.style.transform = "";
+      openDrawerButton.setAttribute("aria-expanded", "false");
+
+      // Esc 두 번 등으로 애니메이션 없이 닫힌 경우에도 뒤 화면 복구
+      if (root.classList.contains("page-sheet-open")) {
+        bringPageForward();
+      }
+    });
+
+    // 휴대폰: 손잡이를 아래로 끌어 닫기
+    let sheetDrag = null;
+
+    sheetHandle.addEventListener("pointerdown", (event) => {
+      if (!COMPACT_QUERY.matches || event.button !== 0) {
+        return;
+      }
+
+      if (event.target instanceof Element && event.target.closest("button")) {
+        return;
+      }
+
+      sheetDrag = {
+        id: event.pointerId,
+        startY: event.clientY,
+        dy: 0,
+        startTime: performance.now()
+      };
+      sheetHandle.setPointerCapture(event.pointerId);
+      sheetPanel.classList.add("is-dragging");
+    });
+
+    sheetHandle.addEventListener("pointermove", (event) => {
+      if (!sheetDrag || event.pointerId !== sheetDrag.id) {
+        return;
+      }
+
+      sheetDrag.dy = Math.max(0, event.clientY - sheetDrag.startY);
+      sheetPanel.style.transform = `translateY(${sheetDrag.dy}px)`;
+    });
+
+    function endSheetDrag(event) {
+      if (!sheetDrag || event.pointerId !== sheetDrag.id) {
+        return;
+      }
+
+      const { dy, startTime } = sheetDrag;
+      const velocity = dy / Math.max(1, performance.now() - startTime);
+      sheetDrag = null;
+      sheetPanel.classList.remove("is-dragging");
+
+      if (dy > 140 || (dy > 30 && velocity > 0.5)) {
+        closeDrawer();
+      } else {
+        sheetPanel.style.transform = "";
+      }
+    }
+
+    sheetHandle.addEventListener("pointerup", endSheetDrag);
+    sheetHandle.addEventListener("pointercancel", endSheetDrag);
+
+    // 시트 내용을 스크롤하면 상단 구분선 표시
+    editorForm.addEventListener("scroll", () => {
+      sheetHandle.classList.toggle("has-divider", editorForm.scrollTop > 2);
+    });
 
     editorGrid.addEventListener("change", (event) => {
       const target = event.target;
@@ -1391,9 +1903,16 @@
       updateEditorCardAppearance(floor, target.checked);
     });
 
-    window.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && drawer.classList.contains("is-open")) {
-        closeDrawer();
+    // 입력하는 동안 층별 인원 수를 바로 보여줌
+    editorGrid.addEventListener("input", (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLTextAreaElement)) {
+        return;
+      }
+
+      const floor = target.dataset.floorInput;
+      if (floor) {
+        updateEditorCount(floor, parseNames(target.value).length);
       }
     });
 
@@ -1404,16 +1923,28 @@
       applyState(buildStateFromForm(), { closePanel: true });
     });
 
+    // 휴대폰: 큰 제목이 가려지면 상단 바에 작은 제목 표시
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        ([entry]) => navCompact.classList.toggle("is-scrolled", !entry.isIntersecting),
+        { rootMargin: "-48px 0px 0px 0px" }
+      ).observe(pageTitle);
+    }
+
+    COMPACT_QUERY.addEventListener("change", () => {
+      placeActions();
+      if (!COMPACT_QUERY.matches) {
+        resetPageSheet();
+      }
+    });
+
     window.addEventListener("resize", updateBoardLayout);
 
+    renderToday();
+    window.setInterval(renderToday, 60000);
     renderBoard();
     syncFormWithState();
     updateUndoButton();
-    updateSoundButton(false);
-
-    if (soundEnabled) {
-      startTtsLoop({ playNow: true });
-    }
   </script>
 </body>
 </html>
