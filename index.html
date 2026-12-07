@@ -5,11 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>GWJ2 OB 집품·포장층 근무 배치</title>
   <meta name="description" content="GWJ2 OB 집품·포장층 근무 인원을 층별로 확인하고 공유하는 보드">
-  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f2f2f7" id="themeColorMeta">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="집품·포장층 배정">
+  <script>
+    /* 첫 화면이 깜빡이지 않게 테마를 먼저 정함: 직접 고른 값 → 기기 설정 */
+    (function () {
+      var saved = null;
+      try {
+        saved = localStorage.getItem("gwj2-ob-theme");
+      } catch (error) {
+        saved = null;
+      }
+      var dark = saved === "dark" || saved === "light"
+        ? saved === "dark"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      document.getElementById("themeColorMeta").content = dark ? "#000000" : "#f2f2f7";
+    })();
+  </script>
   <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
@@ -17,7 +32,7 @@
   <style>
     /* ── 디자인 토큰 (iOS 시스템 컬러 기반) ── */
     :root {
-      color-scheme: light dark;
+      color-scheme: light;
 
       --bg: #f2f2f7;
       --surface: #ffffff;
@@ -48,30 +63,31 @@
       --font-rounded: ui-rounded, "SF Pro Rounded", var(--font);
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #000000;
-        --surface: #1c1c1e;
-        --label: #ffffff;
-        --label-2: rgba(235, 235, 245, 0.6);
-        --label-3: rgba(235, 235, 245, 0.3);
-        --separator: rgba(84, 84, 88, 0.65);
-        --fill: rgba(118, 118, 128, 0.24);
-        --fill-strong: rgba(118, 118, 128, 0.34);
-        --fill-quiet: rgba(118, 118, 128, 0.12);
+    /* 다크 모드: html[data-theme="dark"] (처음엔 기기 설정을 따르고, 토글로 바꿀 수 있음) */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
 
-        --tint-ui: 10 132 255;
-        --tint-hover: #3d9bff;
-        --destructive: #ff453a;
-        --switch-on: #30d158;
-        --switch-off: #39393d;
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --label: #ffffff;
+      --label-2: rgba(235, 235, 245, 0.6);
+      --label-3: rgba(235, 235, 245, 0.3);
+      --separator: rgba(84, 84, 88, 0.65);
+      --fill: rgba(118, 118, 128, 0.24);
+      --fill-strong: rgba(118, 118, 128, 0.34);
+      --fill-quiet: rgba(118, 118, 128, 0.12);
 
-        --chrome: rgba(22, 22, 23, 0.8);
-        --sheet-bg: #1c1c1e;
-        --sheet-cell: #2c2c2e;
-        --alert-bg: rgba(37, 37, 37, 0.86);
-        --soft-alpha: 0.26;
-      }
+      --tint-ui: 10 132 255;
+      --tint-hover: #3d9bff;
+      --destructive: #ff453a;
+      --switch-on: #30d158;
+      --switch-off: #39393d;
+
+      --chrome: rgba(22, 22, 23, 0.8);
+      --sheet-bg: #1c1c1e;
+      --sheet-cell: #2c2c2e;
+      --alert-bg: rgba(37, 37, 37, 0.86);
+      --soft-alpha: 0.26;
     }
 
     /* 층별 컬러: iOS 시스템 컬러 */
@@ -88,15 +104,13 @@
     [data-floor="7.3F"] { --tint-rgb: 175 82 222; }
     [data-floor="8F"]  { --tint-rgb: 255 45 85; }
 
-    @media (prefers-color-scheme: dark) {
-      [data-floor="1.3F"] { --tint-rgb: 99 230 226; }
-      [data-floor="6.1F"] { --tint-rgb: 255 159 10; }
-      [data-floor="6.3F"] { --tint-rgb: 255 214 10; }
-      [data-floor="7.1F"] { --tint-rgb: 48 209 88; }
-      [data-floor="7.2F"] { --tint-rgb: 10 132 255; }
-      [data-floor="7.3F"] { --tint-rgb: 191 90 242; }
-      [data-floor="8F"]  { --tint-rgb: 255 55 95; }
-    }
+    :root[data-theme="dark"] [data-floor="1.3F"] { --tint-rgb: 99 230 226; }
+    :root[data-theme="dark"] [data-floor="6.1F"] { --tint-rgb: 255 159 10; }
+    :root[data-theme="dark"] [data-floor="6.3F"] { --tint-rgb: 255 214 10; }
+    :root[data-theme="dark"] [data-floor="7.1F"] { --tint-rgb: 48 209 88; }
+    :root[data-theme="dark"] [data-floor="7.2F"] { --tint-rgb: 10 132 255; }
+    :root[data-theme="dark"] [data-floor="7.3F"] { --tint-rgb: 191 90 242; }
+    :root[data-theme="dark"] [data-floor="8F"]  { --tint-rgb: 255 55 95; }
 
     /* ── 기본 ───────────────────────────── */
     * {
@@ -243,6 +257,69 @@
 
     .bottom-toolbar {
       display: none;
+    }
+
+    /* ── 해·달 테마 토글 ──────────────────── */
+    .theme-toggle {
+      width: 40px;
+      padding: 0;
+    }
+
+    .theme-toggle .theme-icon {
+      width: 22px;
+      height: 22px;
+      overflow: visible;
+      color: #ff9500;
+      transition: transform 0.6s var(--ease-sheet), color 0.4s ease;
+    }
+
+    .theme-label {
+      display: none;
+    }
+
+    /* 해의 몸통: 달이 되면 커짐 */
+    .theme-core {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 달 모양을 파내는 원: 해일 땐 바깥에 숨어 있다 미끄러져 들어옴 */
+    .theme-cut {
+      transform: translate(9px, -9px);
+      transition: transform 0.55s var(--ease-sheet);
+    }
+
+    /* 햇살: 달이 되면 돌면서 사라짐 */
+    .theme-rays {
+      transform-box: view-box;
+      transform-origin: 12px 12px;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+
+    :root[data-theme="dark"] .theme-toggle .theme-icon {
+      color: #ffd60a;
+      transform: rotate(45deg);
+    }
+
+    :root[data-theme="dark"] .theme-core {
+      transform: scale(1.7);
+    }
+
+    :root[data-theme="dark"] .theme-cut {
+      transform: none;
+    }
+
+    :root[data-theme="dark"] .theme-rays {
+      transform: rotate(90deg) scale(0);
+      opacity: 0;
+    }
+
+    /* 테마를 바꾸면 버튼에서 원이 퍼지며 새 화면이 드러남 */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
     }
 
     /* ── 보드 ───────────────────────────── */
@@ -588,54 +665,21 @@
       animation: card-shine 5s ease-in-out var(--fx-delay, 0s) infinite;
     }
 
-    /* 반짝이 별 */
-    .sparkle {
-      --unit: clamp(1.25px, 0.095vw, 1.9px);
-      position: absolute;
-      left: var(--x);
-      top: var(--y);
-      width: calc(var(--size) * var(--unit));
-      height: calc(var(--size) * var(--unit));
-      translate: -50% -50%;
-      color: rgb(var(--tint-rgb));
-      fill: currentColor;
-      filter:
-        drop-shadow(0 0 2px rgb(255 255 255 / 0.95))
-        drop-shadow(0 0 6px rgb(var(--tint-rgb) / 0.9));
-      opacity: 0.9;
-      transform: scale(0.75) rotate(15deg);
-      animation: sparkle-twinkle var(--dur, 2.4s) ease-in-out var(--delay, 0s) infinite;
+    :root[data-theme="dark"] .floor-card {
+      background:
+        linear-gradient(155deg, rgb(var(--tint-rgb) / 0.24), rgb(var(--tint-rgb) / 0.06) 50%, rgb(var(--tint-rgb) / 0.16)),
+        var(--surface);
     }
 
-    .sparkle.is-gold {
-      color: #ffc400;
-    }
-
-    .sparkle.is-white {
-      color: #ffffff;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .floor-card {
-        background:
-          linear-gradient(155deg, rgb(var(--tint-rgb) / 0.24), rgb(var(--tint-rgb) / 0.06) 50%, rgb(var(--tint-rgb) / 0.16)),
-          var(--surface);
-      }
-
-      .fx-shine::before {
-        background: linear-gradient(
-          90deg,
-          rgb(255 255 255 / 0),
-          rgb(255 255 255 / 0.22) 42%,
-          rgb(255 255 255 / 0.4) 50%,
-          rgb(255 255 255 / 0.22) 58%,
-          rgb(255 255 255 / 0)
-        );
-      }
-
-      .sparkle.is-gold {
-        color: #ffd60a;
-      }
+    :root[data-theme="dark"] .fx-shine::before {
+      background: linear-gradient(
+        90deg,
+        rgb(255 255 255 / 0),
+        rgb(255 255 255 / 0.22) 42%,
+        rgb(255 255 255 / 0.4) 50%,
+        rgb(255 255 255 / 0.22) 58%,
+        rgb(255 255 255 / 0)
+      );
     }
 
     @keyframes card-spin {
@@ -650,11 +694,6 @@
     @keyframes card-shine {
       0% { transform: translateX(0) skewX(-18deg); }
       40%, 100% { transform: translateX(450%) skewX(-18deg); }
-    }
-
-    @keyframes sparkle-twinkle {
-      0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
-      50% { opacity: 1; transform: scale(1) rotate(90deg); }
     }
 
     /* ── 설정 시트 ──────────────────────── */
@@ -1149,7 +1188,7 @@
 
       .bottom-toolbar .bar-actions {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 0;
       }
 
@@ -1169,6 +1208,14 @@
       .bottom-toolbar .bar-button .icon {
         width: 25px;
         height: 25px;
+      }
+
+      .bottom-toolbar .theme-toggle {
+        width: auto;
+      }
+
+      .bottom-toolbar .theme-label {
+        display: inline;
       }
 
       .bottom-toolbar .bar-button.is-primary {
@@ -1256,6 +1303,21 @@
 
       <div class="actions-slot" id="headerActionsSlot">
         <div class="bar-actions" id="barActions">
+          <button class="bar-button theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="다크 모드" title="다크 모드 켜기·끄기">
+            <svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <mask id="themeMoonCut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                <rect width="24" height="24" fill="#fff"/>
+                <circle class="theme-cut" cx="17.5" cy="6.5" r="7" fill="#000"/>
+              </mask>
+              <g mask="url(#themeMoonCut)">
+                <circle class="theme-core" cx="12" cy="12" r="5" fill="currentColor"/>
+              </g>
+              <g class="theme-rays" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 1.75v2.1M12 20.15v2.1M1.75 12h2.1M20.15 12h2.1M4.75 4.75l1.5 1.5M17.75 17.75l1.5 1.5M4.75 19.25l1.5-1.5M17.75 6.25l1.5-1.5"/>
+              </g>
+            </svg>
+            <span class="theme-label">다크 모드</span>
+          </button>
           <button class="bar-button" id="undoButton" type="button" disabled>
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M9 14 4 9l5-5"/>
@@ -1377,30 +1439,13 @@
 
     const PACKING_CHIP = `<span class="floor-kind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SPARKLE_PATH}"/></svg>포장</span>`;
 
-    /* 층 카드 반짝이 위치 [가로 %, 세로 %, 크기]: 대부분 테두리 위, 둘은 머리글 근처 */
-    const SPARKLE_SPOTS = [
-      [6, 0, 20], [40, 0, 13], [74, 0, 17], [100, 20, 18], [100, 68, 12],
-      [84, 100, 20], [48, 100, 13], [14, 100, 16], [0, 74, 17], [0, 30, 12],
-      [96, 9, 10], [9, 12, 9]
-    ];
-    const SPARKLE_TONES = ["", "is-gold", "is-white"];
-
-    function sparkleFxMarkup() {
-      const sparkles = SPARKLE_SPOTS.map(([x, y, size], index) => {
-        const duration = 1.8 + Math.random() * 1.6;
-        const delay = -Math.random() * duration;
-        const tone = SPARKLE_TONES[index % SPARKLE_TONES.length];
-        return `<svg class="sparkle ${tone}" viewBox="0 0 24 24" style="--x:${x}%;--y:${y}%;--size:${size};--dur:${duration.toFixed(2)}s;--delay:${delay.toFixed(2)}s"><path d="${SPARKLE_PATH}"/></svg>`;
-      }).join("");
-
-      return `
-        <span class="card-fx" aria-hidden="true">
-          <span class="fx-glow"></span>
-          <span class="fx-ring"></span>
-          <span class="fx-shine"></span>
-          ${sparkles}
-        </span>`;
-    }
+    /* 층 카드 효과: 바깥 빛 + 도는 테두리 + 빛줄기 */
+    const CARD_FX = `
+      <span class="card-fx" aria-hidden="true">
+        <span class="fx-glow"></span>
+        <span class="fx-ring"></span>
+        <span class="fx-shine"></span>
+      </span>`;
 
     const root = document.documentElement;
     const app = document.getElementById("app");
@@ -1423,6 +1468,11 @@
     const editorGrid = document.getElementById("editorGrid");
     const saveStatus = document.getElementById("saveStatus");
     const confirmDialog = document.getElementById("confirmDialog");
+    const themeToggle = document.getElementById("themeToggle");
+    const themeColorMeta = document.getElementById("themeColorMeta");
+
+    const THEME_STORAGE_KEY = "gwj2-ob-theme";
+    const DARK_QUERY = window.matchMedia("(prefers-color-scheme: dark)");
 
     const DEFAULT_SAVE_STATUS = "저장하면 이 브라우저에 보관됩니다.";
 
@@ -1848,9 +1898,9 @@
 
         card.append(header, body);
 
-        // 모든 층이 반짝이고, 빛줄기는 보드 위쪽 카드부터 차례로 지나감
+        // 모든 층이 빛나고, 빛줄기는 보드 위쪽 카드부터 차례로 지나감
         card.style.setProperty("--fx-delay", `${(index * 0.3).toFixed(2)}s`);
-        card.insertAdjacentHTML("beforeend", sparkleFxMarkup());
+        card.insertAdjacentHTML("beforeend", CARD_FX);
 
         board.appendChild(card);
       });
@@ -2090,6 +2140,61 @@
       });
     }
 
+    /* ── 라이트·다크 모드 ─────────────────
+       처음엔 기기 설정을 따르고, 토글로 직접 고르면 이 브라우저에 기억함 */
+    function readSavedTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        return saved === "dark" || saved === "light" ? saved : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function applyTheme(theme) {
+      const dark = theme === "dark";
+      root.dataset.theme = dark ? "dark" : "light";
+      themeToggle.setAttribute("aria-checked", String(dark));
+      themeColorMeta.content = dark ? "#000000" : "#f2f2f7";
+    }
+
+    function toggleTheme() {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch (error) {
+        // 저장이 막혀도 지금 화면에는 적용
+      }
+
+      if (!document.startViewTransition || REDUCED_MOTION_QUERY.matches) {
+        applyTheme(next);
+        return;
+      }
+
+      // 버튼 위치에서 원이 퍼지며 새 테마가 드러남
+      const rect = themeToggle.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const radius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      document.startViewTransition(() => applyTheme(next)).ready
+        .then(() => {
+          root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            {
+              duration: 600,
+              easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+              pseudoElement: "::view-transition-new(root)"
+            }
+          );
+        })
+        .catch(() => {});
+    }
+
     /* ── 도구 위치: 휴대폰은 하단 툴바, 그 외는 상단 ── */
     function placeActions() {
       const host = COMPACT_QUERY.matches ? bottomToolbar : headerActionsSlot;
@@ -2104,6 +2209,16 @@
 
     let state = loadState();
     let undoState = loadUndoState();
+
+    applyTheme(root.dataset.theme);
+    themeToggle.addEventListener("click", toggleTheme);
+
+    // 직접 고른 적이 없으면 기기 설정이 바뀔 때 따라감
+    DARK_QUERY.addEventListener("change", (event) => {
+      if (!readSavedTheme()) {
+        applyTheme(event.matches ? "dark" : "light");
+      }
+    });
 
     openDrawerButton.addEventListener("click", openDrawer);
 
