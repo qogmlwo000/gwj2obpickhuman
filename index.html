@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>GWJ2 OB 집품층 근무 배치</title>
-  <meta name="description" content="GWJ2 OB 집품층 근무 인원을 층별로 확인하고 공유하는 보드">
+  <title>GWJ2 OB 집품·포장층 근무 배치</title>
+  <meta name="description" content="GWJ2 OB 집품·포장층 근무 인원을 층별로 확인하고 공유하는 보드">
   <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="집품층 배정">
+  <meta name="apple-mobile-web-app-title" content="집품·포장층 배정">
   <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
@@ -80,6 +80,7 @@
       --tint-rgb: var(--tint-ui);
     }
 
+    [data-floor="1.3F"] { --tint-rgb: 0 199 190; }
     [data-floor="6.1F"] { --tint-rgb: 255 149 0; }
     [data-floor="6.3F"] { --tint-rgb: 255 204 0; --soft-alpha: 0.24; }
     [data-floor="7.1F"] { --tint-rgb: 52 199 89; }
@@ -88,6 +89,7 @@
     [data-floor="8F"]  { --tint-rgb: 255 45 85; }
 
     @media (prefers-color-scheme: dark) {
+      [data-floor="1.3F"] { --tint-rgb: 99 230 226; }
       [data-floor="6.1F"] { --tint-rgb: 255 159 10; }
       [data-floor="6.3F"] { --tint-rgb: 255 214 10; }
       [data-floor="7.1F"] { --tint-rgb: 48 209 88; }
@@ -163,6 +165,12 @@
       font-weight: 700;
       line-height: 1.15;
       letter-spacing: -0.025em;
+      text-wrap: balance;
+      word-break: keep-all;
+    }
+
+    .title-keep {
+      white-space: nowrap;
     }
 
     .bar-actions {
@@ -384,7 +392,7 @@
       --badge-h: 60px;
       height: 100%;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(var(--per-row, 4), minmax(0, 1fr));
       grid-auto-rows: var(--badge-h);
       gap: 8px;
       align-content: start;
@@ -429,6 +437,224 @@
       color: var(--label-2);
       font-size: 15px;
       line-height: 1.45;
+    }
+
+    /* ── 반짝이는 층 카드 ───────────────── */
+    @property --spin {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
+    .floor-card {
+      position: relative;
+      background:
+        linear-gradient(155deg, rgb(var(--tint-rgb) / 0.18), rgb(var(--tint-rgb) / 0.04) 50%, rgb(var(--tint-rgb) / 0.12)),
+        var(--surface);
+    }
+
+    .floor-card h2 {
+      text-shadow: 0 0 22px rgb(var(--tint-rgb) / 0.55);
+    }
+
+    .floor-symbol {
+      background:
+        linear-gradient(140deg, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 55%),
+        rgb(var(--tint-rgb));
+      box-shadow: 0 0 14px rgb(var(--tint-rgb) / 0.7);
+    }
+
+    .floor-card .name-badge {
+      background: linear-gradient(
+        180deg,
+        rgb(var(--tint-rgb) / calc(var(--soft-alpha) + 0.1)),
+        rgb(var(--tint-rgb) / var(--soft-alpha))
+      );
+      box-shadow:
+        inset 0 0 0 1px rgb(var(--tint-rgb) / 0.3),
+        inset 0 1px 0 rgb(255 255 255 / 0.5);
+    }
+
+    /* 금박 스티커 같은 "포장" 표시 */
+    .floor-kind {
+      position: relative;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+      height: 1.8em;
+      padding: 0 0.75em 0 0.55em;
+      border-radius: 999px;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(135deg, #ffe680, #ffc800 55%, #ffaa00);
+      color: #4a3200;
+      font-size: clamp(13px, 1vw, 19px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      box-shadow:
+        inset 0 0 0 1px rgb(255 255 255 / 0.55),
+        0 2px 12px rgb(255 184 0 / 0.5);
+    }
+
+    .floor-kind svg {
+      width: 1.05em;
+      height: 1.05em;
+      fill: currentColor;
+    }
+
+    .floor-kind::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -60%;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.85), transparent);
+      transform: translateX(0) skewX(-18deg);
+      animation: card-shine 5s ease-in-out var(--fx-delay, 0s) infinite;
+    }
+
+    .card-fx {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* 은은하게 숨 쉬는 바깥 빛 */
+    .fx-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow:
+        0 0 0 1px rgb(var(--tint-rgb) / 0.4),
+        0 0 18px 3px rgb(var(--tint-rgb) / 0.6),
+        0 0 52px 10px rgb(var(--tint-rgb) / 0.32);
+      opacity: 0.85;
+      animation: card-glow 2.8s ease-in-out infinite;
+    }
+
+    /* 빙글빙글 도는 포일 테두리 */
+    .fx-ring {
+      position: absolute;
+      inset: 0;
+      padding: clamp(3px, 0.22vw, 5px);
+      border-radius: inherit;
+      background: conic-gradient(
+        from var(--spin),
+        rgb(var(--tint-rgb)) 0deg,
+        #ffffff 45deg,
+        #ffd60a 80deg,
+        rgb(var(--tint-rgb)) 130deg,
+        rgb(var(--tint-rgb) / 0.5) 200deg,
+        #ffffff 235deg,
+        rgb(var(--tint-rgb)) 280deg,
+        #ffd60a 320deg,
+        rgb(var(--tint-rgb)) 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      will-change: transform;
+      animation: card-spin 4s linear infinite;
+    }
+
+    /* 카드를 가로지르는 빛줄기 */
+    .fx-shine {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+    }
+
+    .fx-shine::before {
+      content: "";
+      position: absolute;
+      top: -10%;
+      bottom: -10%;
+      left: -40%;
+      width: 34%;
+      background: linear-gradient(
+        90deg,
+        rgb(255 255 255 / 0),
+        rgb(255 255 255 / 0.5) 42%,
+        rgb(255 255 255 / 0.8) 50%,
+        rgb(255 255 255 / 0.5) 58%,
+        rgb(255 255 255 / 0)
+      );
+      transform: translateX(0) skewX(-18deg);
+      animation: card-shine 5s ease-in-out var(--fx-delay, 0s) infinite;
+    }
+
+    /* 반짝이 별 */
+    .sparkle {
+      --unit: clamp(1.25px, 0.095vw, 1.9px);
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: calc(var(--size) * var(--unit));
+      height: calc(var(--size) * var(--unit));
+      translate: -50% -50%;
+      color: rgb(var(--tint-rgb));
+      fill: currentColor;
+      filter:
+        drop-shadow(0 0 2px rgb(255 255 255 / 0.95))
+        drop-shadow(0 0 6px rgb(var(--tint-rgb) / 0.9));
+      opacity: 0.9;
+      transform: scale(0.75) rotate(15deg);
+      animation: sparkle-twinkle var(--dur, 2.4s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    .sparkle.is-gold {
+      color: #ffc400;
+    }
+
+    .sparkle.is-white {
+      color: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .floor-card {
+        background:
+          linear-gradient(155deg, rgb(var(--tint-rgb) / 0.24), rgb(var(--tint-rgb) / 0.06) 50%, rgb(var(--tint-rgb) / 0.16)),
+          var(--surface);
+      }
+
+      .fx-shine::before {
+        background: linear-gradient(
+          90deg,
+          rgb(255 255 255 / 0),
+          rgb(255 255 255 / 0.22) 42%,
+          rgb(255 255 255 / 0.4) 50%,
+          rgb(255 255 255 / 0.22) 58%,
+          rgb(255 255 255 / 0)
+        );
+      }
+
+      .sparkle.is-gold {
+        color: #ffd60a;
+      }
+    }
+
+    @keyframes card-spin {
+      to { --spin: 360deg; }
+    }
+
+    @keyframes card-glow {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes card-shine {
+      0% { transform: translateX(0) skewX(-18deg); }
+      40%, 100% { transform: translateX(450%) skewX(-18deg); }
+    }
+
+    @keyframes sparkle-twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1) rotate(90deg); }
     }
 
     /* ── 설정 시트 ──────────────────────── */
@@ -1020,12 +1246,12 @@
 </head>
 <body>
   <div class="app" id="app">
-    <div class="nav-compact" id="navCompact" aria-hidden="true"><span>집품층 배정</span></div>
+    <div class="nav-compact" id="navCompact" aria-hidden="true"><span>집품·포장층 배정</span></div>
 
     <header class="topbar">
       <div class="title-block">
         <p class="title-meta"><span id="todayLabel"></span><span id="totalLabel"></span></p>
-        <h1 id="pageTitle">GWJ2 OB 집품층 배정</h1>
+        <h1 id="pageTitle">GWJ2 OB <span class="title-keep">집품·포장층 배정</span></h1>
       </div>
 
       <div class="actions-slot" id="headerActionsSlot">
@@ -1103,15 +1329,21 @@
 
   <script>
     const FLOOR_META = [
-      { id: "6.1F", label: "6.1F" },
-      { id: "6.3F", label: "6.3F" },
-      { id: "7.1F", label: "7.1F" },
-      { id: "7.2F", label: "7.2F" },
-      { id: "7.3F", label: "7.3F" },
-      { id: "8F", label: "8F" }
+      { id: "1.3F", label: "1.3F", kind: "packing" },
+      { id: "6.1F", label: "6.1F", kind: "picking" },
+      { id: "6.3F", label: "6.3F", kind: "picking" },
+      { id: "7.1F", label: "7.1F", kind: "picking" },
+      { id: "7.2F", label: "7.2F", kind: "picking" },
+      { id: "7.3F", label: "7.3F", kind: "picking" },
+      { id: "8F", label: "8F", kind: "picking" }
     ];
 
     const FLOORS = FLOOR_META.map((floor) => floor.id);
+    const FLOOR_KIND = Object.fromEntries(FLOOR_META.map((floor) => [floor.id, floor.kind]));
+
+    function isPackingFloor(floor) {
+      return FLOOR_KIND[floor] === "packing";
+    }
     const STORAGE_KEY = "gwj2-ob-floor-sheet-v3";
     const LEGACY_STORAGE_KEYS = ["gwj2-ob-floor-sheet-v2"];
     const UNDO_STORAGE_KEY = "gwj2-ob-floor-sheet-v3-undo";
@@ -1130,6 +1362,45 @@
         <path d="m3.5 12.25 8.5 4.5 8.5-4.5"/>
         <path d="m3.5 16.5 8.5 4.5 8.5-4.5"/>
       </svg>`;
+
+    /* 포장층: 상자 아이콘 */
+    const PACKING_GLYPH = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.5 7.75 12 3.5l8.5 4.25v8.5L12 20.5l-8.5-4.25v-8.5Z"/>
+        <path d="M3.5 7.75 12 12l8.5-4.25"/>
+        <path d="M12 12v8.5"/>
+        <path d="m7.75 5.63 8.5 4.25"/>
+      </svg>`;
+
+    const SPARKLE_PATH =
+      "M12 1.5c.5 5.4 2.9 8.6 10.5 10.5-7.6 1.9-10 5.1-10.5 10.5-.5-5.4-2.9-8.6-10.5-10.5C9.1 10.1 11.5 6.9 12 1.5Z";
+
+    const PACKING_CHIP = `<span class="floor-kind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SPARKLE_PATH}"/></svg>포장</span>`;
+
+    /* 층 카드 반짝이 위치 [가로 %, 세로 %, 크기]: 대부분 테두리 위, 둘은 머리글 근처 */
+    const SPARKLE_SPOTS = [
+      [6, 0, 20], [40, 0, 13], [74, 0, 17], [100, 20, 18], [100, 68, 12],
+      [84, 100, 20], [48, 100, 13], [14, 100, 16], [0, 74, 17], [0, 30, 12],
+      [96, 9, 10], [9, 12, 9]
+    ];
+    const SPARKLE_TONES = ["", "is-gold", "is-white"];
+
+    function sparkleFxMarkup() {
+      const sparkles = SPARKLE_SPOTS.map(([x, y, size], index) => {
+        const duration = 1.8 + Math.random() * 1.6;
+        const delay = -Math.random() * duration;
+        const tone = SPARKLE_TONES[index % SPARKLE_TONES.length];
+        return `<svg class="sparkle ${tone}" viewBox="0 0 24 24" style="--x:${x}%;--y:${y}%;--size:${size};--dur:${duration.toFixed(2)}s;--delay:${delay.toFixed(2)}s"><path d="${SPARKLE_PATH}"/></svg>`;
+      }).join("");
+
+      return `
+        <span class="card-fx" aria-hidden="true">
+          <span class="fx-glow"></span>
+          <span class="fx-ring"></span>
+          <span class="fx-shine"></span>
+          ${sparkles}
+        </span>`;
+    }
 
     const root = document.documentElement;
     const app = document.getElementById("app");
@@ -1200,6 +1471,13 @@
 
       const legacySixNames = normalizeNames(rawFloors["6F"]);
 
+      // 잠깐 1F·2F·3F로 나뉘어 저장된 포장층 명단은 1.3F 하나로 합침
+      const hasPackingFloor = Object.prototype.hasOwnProperty.call(rawFloors, "1.3F");
+      const legacyPackingNames = ["1F", "2F", "3F"].flatMap((floor) => {
+        const value = rawFloors[floor];
+        return normalizeNames(Array.isArray(value) ? value : value?.names);
+      });
+
       const floors = Object.fromEntries(
         FLOORS.map((floor) => {
           const rawValue = rawFloors[floor];
@@ -1217,6 +1495,10 @@
 
           if (!hasSplitSix && floor === "6.1F" && legacySixNames.length > 0) {
             return [floor, createFloorState(true, legacySixNames)];
+          }
+
+          if (!hasPackingFloor && floor === "1.3F" && legacyPackingNames.length > 0) {
+            return [floor, createFloorState(true, legacyPackingNames)];
           }
 
           return [floor, createFloorState(initial.floors[floor].active, initial.floors[floor].names)];
@@ -1360,22 +1642,72 @@
 
     /* ── 층 카드 열 개수 계산 ─────────────────
        휴대폰은 1열, 태블릿은 최대 2열.
-       큰 화면이 넉넉하면 활성 층을 한 줄로, 폭이 부족하면
-       두 줄로 나눠 카드 폭(=이름 글자 크기)을 확보한다. */
-    function computeColumns(activeCount) {
-      if (activeCount <= 1 || COMPACT_QUERY.matches) {
+       큰 화면이 넉넉하면 집품층을 한 줄로, 폭이 부족하면
+       두 줄로 나눠 카드 폭(=이름 글자 크기)을 확보한다.
+       포장층은 항상 맨 윗줄에 따로 모은다. */
+    function computeColumns(packingCount, pickingCount) {
+      if (packingCount + pickingCount <= 1 || COMPACT_QUERY.matches) {
         return 1;
       }
 
       if (SCROLL_QUERY.matches) {
-        return Math.min(activeCount, 2);
+        return Math.min(Math.max(packingCount, pickingCount), 2);
       }
 
-      if (window.innerWidth < 2000 && activeCount > 3) {
-        return Math.ceil(activeCount / 2);
-      }
+      const pickingColumns = window.innerWidth < 2000 && pickingCount > 3
+        ? Math.ceil(pickingCount / 2)
+        : pickingCount;
 
-      return activeCount;
+      return Math.max(packingCount, pickingColumns);
+    }
+
+    /* 카드 머리글·여백을 "이름 줄" 단위로 환산한 값 */
+    const ROW_OVERHEAD = 1.5;
+    const EMPTY_CARD_ROWS = 2;
+
+    function layoutBoard() {
+      const cards = Array.from(board.querySelectorAll(".floor-card"));
+      const packingCards = cards.filter((card) => card.dataset.kind === "packing");
+      const pickingCards = cards.filter((card) => card.dataset.kind !== "packing");
+      const columns = computeColumns(packingCards.length, pickingCards.length);
+
+      board.style.setProperty("--columns", String(columns));
+      board.dataset.columns = String(columns);
+
+      const rowNeeds = [];
+      const placeCard = (card, row, span) => {
+        // 여러 칸을 차지하는 카드는 한 줄에 이름을 그만큼 더 놓아
+        // 이름표 크기를 다른 층과 똑같이 맞춤
+        const perRow = NAMES_PER_ROW * span;
+        const cloud = card.querySelector(".name-cloud");
+        card.style.gridColumn = span > 1 ? `span ${span}` : "";
+        if (cloud) {
+          cloud.style.setProperty("--per-row", String(perRow));
+        }
+
+        const count = Number(card.dataset.count) || 0;
+        const need = count > 0 ? Math.ceil(count / perRow) : EMPTY_CARD_ROWS;
+        rowNeeds[row] = Math.max(rowNeeds[row] || 0, need);
+      };
+
+      // 포장층은 자기 줄을 나눠 꽉 채워서, 집품층이 늘 다음 줄에서 시작하게 함
+      packingCards.forEach((card, index) => {
+        const rowStart = Math.floor(index / columns) * columns;
+        const rowSize = Math.min(columns, packingCards.length - rowStart);
+        const position = index - rowStart;
+        const span = Math.floor(columns / rowSize) + (position < columns % rowSize ? 1 : 0);
+        placeCard(card, rowStart / columns, span);
+      });
+
+      const packingRows = Math.ceil(packingCards.length / columns);
+      pickingCards.forEach((card, index) => {
+        placeCard(card, packingRows + Math.floor(index / columns), 1);
+      });
+
+      // 한 화면 보드: 이름이 많은 줄에 높이를 더 나눠 줌
+      board.style.gridTemplateRows = SCROLL_QUERY.matches
+        ? ""
+        : rowNeeds.map((need) => `minmax(0, ${need + ROW_OVERHEAD}fr)`).join(" ");
     }
 
     function updateBoardLayout() {
@@ -1383,15 +1715,12 @@
         return;
       }
 
-      const activeCount = Math.max(getActiveFloors().length, 1);
-      const columns = computeColumns(activeCount);
-      board.style.setProperty("--columns", String(columns));
-      board.dataset.columns = String(columns);
+      layoutBoard();
       fitNameClouds();
     }
 
     /* ── 이름표 크기 자동 조절 ─────────────────
-       한 줄에 4명 고정. 보드 전체가 하나의 이름표
+       카드 한 칸에 4명(넓은 카드는 그 배수). 보드 전체가 하나의 이름표
        크기와 글자 크기를 공유해 어떤 층에서든 같은
        크기로 보이고, 가장 인원이 많은 층과 가장 긴
        이름을 기준으로 전원이 화면에 들어오게 한다. */
@@ -1403,7 +1732,8 @@
       document.querySelectorAll(".floor-body").forEach((body) => {
         const cloud = body.querySelector(".name-cloud");
         if (cloud && cloud.children.length > 0) {
-          clouds.push({ body, cloud, badges: Array.from(cloud.children) });
+          const perRow = Number(cloud.style.getPropertyValue("--per-row")) || NAMES_PER_ROW;
+          clouds.push({ body, cloud, perRow, badges: Array.from(cloud.children) });
         }
       });
 
@@ -1417,8 +1747,8 @@
         badgeHeight = 52;
       } else {
         badgeHeight = 92;
-        clouds.forEach(({ body, badges }) => {
-          const rows = Math.ceil(badges.length / NAMES_PER_ROW);
+        clouds.forEach(({ body, perRow, badges }) => {
+          const rows = Math.ceil(badges.length / perRow);
           const fit = Math.floor((body.clientHeight - gap * (rows - 1)) / rows);
           badgeHeight = Math.min(badgeHeight, fit);
         });
@@ -1427,8 +1757,8 @@
 
       // 2) 공용 글자 크기: 가장 긴 이름도 잘리지 않는 크기
       let fontSize = Math.min(34, badgeHeight * 0.46);
-      clouds.forEach(({ cloud, badges }) => {
-        const cellWidth = (cloud.clientWidth - gap * (NAMES_PER_ROW - 1)) / NAMES_PER_ROW;
+      clouds.forEach(({ cloud, perRow, badges }) => {
+        const cellWidth = (cloud.clientWidth - gap * (perRow - 1)) / perRow;
         badges.forEach((badge) => {
           const length = Math.max(Array.from(badge.textContent).length, 2);
           fontSize = Math.min(fontSize, (cellWidth - 20) / length);
@@ -1448,11 +1778,9 @@
 
     function renderBoard() {
       board.innerHTML = "";
+      board.style.gridTemplateRows = "";
 
       const activeFloors = getActiveFloors();
-      const columns = computeColumns(Math.max(activeFloors.length, 1));
-      board.style.setProperty("--columns", String(columns));
-      board.dataset.columns = String(columns);
       renderTotal(activeFloors);
 
       if (activeFloors.length === 0) {
@@ -1474,17 +1802,21 @@
 
       board.classList.remove("is-empty");
 
-      activeFloors.forEach((floor) => {
+      activeFloors.forEach((floor, index) => {
         const names = state.floors[floor]?.names || [];
+        const packing = isPackingFloor(floor);
         const card = document.createElement("section");
         card.className = "floor-card";
         card.dataset.floor = floor;
+        card.dataset.kind = packing ? "packing" : "picking";
+        card.dataset.count = String(names.length);
 
         const header = document.createElement("div");
         header.className = "floor-head";
         header.innerHTML = `
-          <span class="floor-symbol">${FLOOR_GLYPH}</span>
+          <span class="floor-symbol">${packing ? PACKING_GLYPH : FLOOR_GLYPH}</span>
           <h2>${floor}</h2>
+          ${packing ? PACKING_CHIP : ""}
           <span class="count-badge"><span class="count-number">${names.length}</span>명</span>
         `;
 
@@ -1515,9 +1847,15 @@
         }
 
         card.append(header, body);
+
+        // 모든 층이 반짝이고, 빛줄기는 보드 위쪽 카드부터 차례로 지나감
+        card.style.setProperty("--fx-delay", `${(index * 0.3).toFixed(2)}s`);
+        card.insertAdjacentHTML("beforeend", sparkleFxMarkup());
+
         board.appendChild(card);
       });
 
+      layoutBoard();
       requestAnimationFrame(fitNameClouds);
     }
 
@@ -1706,10 +2044,11 @@
 
     function renderEditorGrid() {
       editorGrid.innerHTML = FLOOR_META.map((floor) => `
-        <section class="editor-section" data-floor="${floor.id}" data-floor-card="${floor.id}" data-active="true">
+        <section class="editor-section" data-floor="${floor.id}" data-floor-card="${floor.id}" data-kind="${floor.kind}" data-active="true">
           <div class="section-header">
-            <span class="floor-symbol" aria-hidden="true">${FLOOR_GLYPH}</span>
+            <span class="floor-symbol" aria-hidden="true">${floor.kind === "packing" ? PACKING_GLYPH : FLOOR_GLYPH}</span>
             <h3>${floor.label}</h3>
+            ${floor.kind === "packing" ? PACKING_CHIP : ""}
             <span class="section-count" data-floor-count="${floor.id}">0명</span>
           </div>
 
